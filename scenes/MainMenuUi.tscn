@@ -566,10 +566,12 @@ size_flags_horizontal = 4
 [node name="Instructions" parent="Modals/RulesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
 size_flags_horizontal = 4
 text = "1. Catch as many gems as you can.
-
 2. Don't let your paddle's boosters overheat.
-
-3. Eat your vegetables. 
+3. Look out for special gems that grant extra abilities.
+4. Collect 25 gems to advance to the next stage.
+5. Complete all stages to win and unlock Infinite Mode.
+6. Press \"B\" during victory stage to experience some fun.
+7. Eat your vegetables. 
     (...I mean actually, like in real life;
     there are no vegetables in this game.)"
 

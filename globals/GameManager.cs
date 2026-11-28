@@ -2,14 +2,11 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
-
 // TODO: Update save structure to support multiple high scores for each level of difficulty;
 // TODO: Fix spacing issue on Play Modal and Infinite Play Modal;
 // TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
-// TODO: Update final stage number based on difficulty level: 8, 10, 12;
-// TODO: Update Instructions (update explanation to be based off of difficulty level);
 
 public partial class GameManager : Node
 {
@@ -30,10 +27,12 @@ public partial class GameManager : Node
 	const int DEFAULT_GAME_STATE = (int)GameState.PLAYING;
 	
 	const int STARTING_STAGE = 1;
-	public const int VICTORY_STAGE = 12;
+	const int DEFAULT_VICTORY_STAGE = 10;
+	const int CHILDSPLAY_VICTORY_STAGE = 8;
+	const int NORMAL_VICTORY_STAGE = DEFAULT_VICTORY_STAGE;
+	const int STELLAR_VICTORY_STAGE = 12;
 	public const int STAGE_ADVANCEMENT_INCREMENTOR = 25;
 
-	private float _difficultyModeMultiplier = DIFFICULTY_MULTIPLIER_NORMAL;
 
 	public enum GameState
 	{
@@ -64,6 +63,18 @@ public partial class GameManager : Node
 		private set
 		{
 			_selectedDifficultyMode = value;
+		}
+	}
+
+	public int CurrentVictoryStage
+	{
+		get
+		{
+			return _currentVictoryStage;
+		}
+		private set
+		{
+			_currentVictoryStage = value;
 		}
 	}
 
@@ -148,6 +159,8 @@ public partial class GameManager : Node
 	private int _currentStage = STARTING_STAGE;
 	private int _currentGameMode = DEFAULT_GAME_MODE;
 	private int _currentGameState = DEFAULT_GAME_STATE;
+	private float _difficultyModeMultiplier = DIFFICULTY_MULTIPLIER_NORMAL;
+	private int _currentVictoryStage = DEFAULT_VICTORY_STAGE;
 
 	public override void _Ready()
 	{
@@ -253,6 +266,11 @@ public partial class GameManager : Node
 		SelectedDifficultyMode = difficulty;
 	}
 
+	public void SetCurrentVictoryStage(int stageNumber)
+	{
+		CurrentVictoryStage = stageNumber;
+	}
+
 	public void SetGameStatePlaying()
 	{
 		CurrentGameState = (int)GameState.PLAYING;
@@ -285,18 +303,22 @@ public partial class GameManager : Node
 		if (SelectedDifficultyMode == GameDifficulty.CHILDSPLAY)
 		{
 			DifficultyLevel = DIFFICULTY_MULTIPLIER_CHILDSPLAY;
+			SetCurrentVictoryStage(CHILDSPLAY_VICTORY_STAGE);
 		}
 		else if (SelectedDifficultyMode == GameDifficulty.NORMAL)
 		{
 			DifficultyLevel = DIFFICULTY_MULTIPLIER_NORMAL;
+			SetCurrentVictoryStage(NORMAL_VICTORY_STAGE);
 		}
 		else if (SelectedDifficultyMode == GameDifficulty.STELLAR)
 		{
 			DifficultyLevel = DIFFICULTY_MULTIPLIER_STELLAR;
+			SetCurrentVictoryStage(STELLAR_VICTORY_STAGE);
 		}
 		else
 		{
 			DifficultyLevel = DIFFICULTY_MULTIPLIER_NORMAL;
+			SetCurrentVictoryStage(NORMAL_VICTORY_STAGE);
 		}
 	}
 
@@ -315,7 +337,7 @@ public partial class GameManager : Node
 
 	private void CheckForGameVictory()
 	{
-		if ((CurrentGameMode == (int)GameMode.NORMAL) && (CurrentStage > VICTORY_STAGE))
+		if ((CurrentGameMode == (int)GameMode.NORMAL) && (CurrentStage > CurrentVictoryStage))
 		{
 			SetGameStateVictory();
 		}
@@ -455,7 +477,7 @@ public partial class GameManager : Node
 		{
 			IncrementStage();
 
-			if (!(CurrentGameMode == (int)GameMode.INFINITE) && CurrentStage > VICTORY_STAGE)
+			if (!(CurrentGameMode == (int)GameMode.INFINITE) && CurrentStage > CurrentVictoryStage)
 			{
 				SetGameStateVictory();
 
