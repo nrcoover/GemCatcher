@@ -2,33 +2,40 @@ using Godot;
 
 public partial class SaveDataManager : Node
 {
-	private const string SAVE_DATA_FILE_PATH = "user://gemSaveData.res";
+	private const string SAVE_DATA_FILE_PATH = "user://gemCadetSaveFile.tres";
 	private const int DEFAULT_SCORE = 0;
 
 	public static SaveDataManager Instance { get; private set; }
 
-	private int _highScore = DEFAULT_SCORE;
-	private int _highScoreRestore = DEFAULT_SCORE;
+	private int _highScoreChildsPlay = DEFAULT_SCORE;
+	private int _highScoreChildsPlayRestore = DEFAULT_SCORE;
+
+	private int _highScoreNormal = DEFAULT_SCORE;
+	private int _highScoreNormalRestore = DEFAULT_SCORE;
+
+	private int _highScoreStellar = DEFAULT_SCORE;
+	private int _highScoreStellarRestore = DEFAULT_SCORE;
+
 	private bool _isInfiniteModeUnlocked = false;
 	private bool _hasPlayedGame = false;
 
-	public int HighScore
+	public int HighScoreChildsPlay
 	{
 		get
 		{
-			return _highScore;
+			return _highScoreChildsPlay;
 		}
 		set
 		{
 			value = Mathf.Max(0, value);
 
-			if (value > _highScore)
+			if (value > _highScoreChildsPlay)
 			{
-				_highScore = value;
+				_highScoreChildsPlay = value;
 
-				if (value > _highScoreRestore)
+				if (value > _highScoreChildsPlayRestore)
 				{
-					_highScoreRestore = value;
+					_highScoreChildsPlayRestore = value;
 				}
 
 				SaveDataToFile();
@@ -36,19 +43,103 @@ public partial class SaveDataManager : Node
 		}
 	}
 
-	public int HighScoreRestore
+	public int HighScoreNormal
 	{
 		get
 		{
-			return _highScoreRestore;
+			return _highScoreNormal;
 		}
 		set
 		{
 			value = Mathf.Max(0, value);
 
-			if (value > _highScoreRestore)
+			if (value > _highScoreNormal)
 			{
-				_highScoreRestore = value;
+				_highScoreNormal = value;
+
+				if (value > _highScoreNormalRestore)
+				{
+					_highScoreNormalRestore = value;
+				}
+
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public int HighScoreStellar
+	{
+		get
+		{
+			return _highScoreStellar;
+		}
+		set
+		{
+			value = Mathf.Max(0, value);
+
+			if (value > _highScoreStellar)
+			{
+				_highScoreStellar = value;
+
+				if (value > _highScoreStellarRestore)
+				{
+					_highScoreStellarRestore = value;
+				}
+
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public int HighScoreChildsPlayRestore
+	{
+		get
+		{
+			return _highScoreChildsPlayRestore;
+		}
+		set
+		{
+			value = Mathf.Max(0, value);
+
+			if (value > _highScoreChildsPlayRestore)
+			{
+				_highScoreChildsPlayRestore = value;
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public int HighScoreNormalRestore
+	{
+		get
+		{
+			return _highScoreNormalRestore;
+		}
+		set
+		{
+			value = Mathf.Max(0, value);
+
+			if (value > _highScoreNormalRestore)
+			{
+				_highScoreNormalRestore = value;
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public int HighScoreStellarRestore
+	{
+		get
+		{
+			return _highScoreStellarRestore;
+		}
+		set
+		{
+			value = Mathf.Max(0, value);
+
+			if (value > _highScoreStellarRestore)
+			{
+				_highScoreStellarRestore = value;
 				SaveDataToFile();
 			}
 		}
@@ -92,7 +183,10 @@ public partial class SaveDataManager : Node
 
 	public void ResetSaveData()
 	{
-		_highScore = DEFAULT_SCORE;
+		ResetChildsPlayHighScore();
+		ResetNormalHighScore();
+		ResetStellarHighScore();
+
 		_isInfiniteModeUnlocked = false;
 
 		SaveDataToFile();
@@ -100,13 +194,45 @@ public partial class SaveDataManager : Node
 		SignalManager.Instance.EmitSaveDataResetSignal();
 	}
 
-	public void RestoreHighScore()
+	public void ResetChildsPlayHighScore()
 	{
-		_highScore = _highScoreRestore;
+		_highScoreChildsPlay = DEFAULT_SCORE;
+	}
+
+	public void ResetNormalHighScore()
+	{
+		_highScoreNormal = DEFAULT_SCORE;
+	}
+
+	public void ResetStellarHighScore()
+	{
+		_highScoreStellar = DEFAULT_SCORE;
+	}
+
+	public void RestoreHighScores()
+	{
+		RestoreChildsPlayHighScore();
+		RestoreNormalHighScore();
+		RestoreStellarHighScore();
 
 		SaveDataToFile();
 
 		SignalManager.Instance.EmitSaveDataResetSignal();
+	}
+
+	public void RestoreChildsPlayHighScore()
+	{
+		_highScoreChildsPlay = _highScoreChildsPlayRestore;
+	}
+
+	public void RestoreNormalHighScore()
+	{
+		_highScoreNormal = _highScoreNormalRestore;
+	}
+
+	public void RestoreStellarHighScore()
+	{
+		_highScoreStellar = _highScoreStellarRestore;
 	}
 
 	public void MarkGameAsPlayed()
@@ -125,8 +251,12 @@ public partial class SaveDataManager : Node
 
 		var highScoreResource = new HighScoreResource
 		{
-			HighScore = _highScore,
-			HighScoreRestore = _highScoreRestore
+			HighScoreChildsPlay = _highScoreChildsPlay,
+			HighScoreChildsPlayRestore = _highScoreChildsPlayRestore,
+			HighScoreNormal = _highScoreNormal,
+			HighScoreNormalRestore = _highScoreNormalRestore,
+			HighScoreStellar = _highScoreStellar,
+			HighScoreStellarRestore = _highScoreStellarRestore
 		};
 
 		var isInfiniteModeUnlockedResource = new InfiniteModeResource
@@ -169,8 +299,12 @@ public partial class SaveDataManager : Node
 
 		if (highScoreResource != null)
 		{
-			_highScore = highScoreResource.HighScore;
-			_highScoreRestore = highScoreResource.HighScoreRestore;
+			_highScoreChildsPlay = highScoreResource.HighScoreChildsPlay;
+			_highScoreChildsPlayRestore = highScoreResource.HighScoreChildsPlayRestore;
+			_highScoreNormal = highScoreResource.HighScoreNormal;
+			_highScoreNormalRestore = highScoreResource.HighScoreNormalRestore;
+			_highScoreStellar = highScoreResource.HighScoreStellar;
+			_highScoreStellarRestore = highScoreResource.HighScoreStellarRestore;
 		}
 
 		if (isInfiniteModeUnlockedResource != null)

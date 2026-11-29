@@ -269,7 +269,7 @@ public partial class MainMenuUi : Control
   private void OnRestoreHighScoreClicked()
   {
 		CloseAllModals();
-    SaveDataManager.Instance.RestoreHighScore();
+    SaveDataManager.Instance.RestoreHighScores();
   }
 
 	private void OnInfiniteModeClicked()
@@ -404,8 +404,8 @@ public partial class MainMenuUi : Control
   private void HandleLabelDisplays()
   {
 		_highScoreContainer.Visible = false;
-    var highScore = SaveDataManager.Instance.HighScore;
-		var highScoreRestore = SaveDataManager.Instance.HighScoreRestore;
+    var highScore = SaveDataManager.Instance.HighScoreChildsPlay;
+		var highScoreRestore = SaveDataManager.Instance.HighScoreChildsPlayRestore;
 		int stagesWon = highScore / GameManager.STAGE_ADVANCEMENT_INCREMENTOR;
 
 		if (highScore != 0 || highScoreRestore != 0)

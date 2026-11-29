@@ -164,7 +164,7 @@ public partial class Game : Node2D
 
 		_isVictorious = true;
 
-		SaveDataManager.Instance.HighScore = GameManager.Instance.CurrentScore;
+		SaveDataManager.Instance.HighScoreChildsPlay = GameManager.Instance.CurrentScore;
 
 		// Play winning celebration sound
 		_music.Stop();
@@ -451,7 +451,7 @@ public partial class Game : Node2D
 
 	private async Task HandleDeathSequenceAsync()
 	{
-		SaveDataManager.Instance.HighScore = GameManager.Instance.CurrentScore;
+		SaveDataManager.Instance.HighScoreChildsPlay = GameManager.Instance.CurrentScore;
 
 		SignalManager.Instance.EmitShowGameOverScreen();
 

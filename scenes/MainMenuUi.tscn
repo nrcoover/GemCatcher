@@ -316,30 +316,10 @@ size_flags_vertical = 8
 text = "Stages Won: xxx"
 label_settings = SubResource("LabelSettings_it30p")
 
-[node name="HBoxSeparator" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
+[node name="VSeparator" type="VSeparator" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
+self_modulate = Color(1, 1, 1, 0)
 layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 13
-
-[node name="HBoxSeparator2" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 13
-
-[node name="HBoxSeparator3" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 13
-
-[node name="HBoxSeparator4" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 13
-
-[node name="HBoxSeparator5" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_constants/separation = 13
+theme_override_constants/separation = 8
 
 [node name="HBoxButtons" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
 layout_mode = 2
@@ -649,6 +629,33 @@ horizontal_alignment = 3
 [node name="CloseButton" parent="Modals/CreditsModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
 texture_disabled = ExtResource("4_56fvm")
 
+[node name="HighScoresModal" parent="Modals" instance=ExtResource("4_h6icy")]
+layout_mode = 1
+
+[node name="VBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner" index="0"]
+size_flags_horizontal = 4
+
+[node name="Title" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
+text = "RULES"
+
+[node name="HBoxInstructions" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="1"]
+size_flags_horizontal = 4
+
+[node name="Instructions" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
+size_flags_horizontal = 4
+text = "1. Catch as many gems as you can.
+2. Don't let your paddle's boosters overheat.
+3. Look out for special gems that grant extra abilities.
+4. Collect 25 gems to advance to the next stage.
+5. Complete all stages to win and unlock Infinite Mode.
+6. Press \"B\" during victory stage to experience some fun.
+7. Eat your vegetables. 
+    (...I mean actually, like in real life;
+    there are no vegetables in this game.)"
+
+[node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
+texture_disabled = ExtResource("4_56fvm")
+
 [node name="HelloModal" parent="Modals" instance=ExtResource("4_h6icy")]
 visible = false
 layout_mode = 1
@@ -774,6 +781,8 @@ stream = ExtResource("7_it30p")
 [editable path="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/CreditsModal"]
 [editable path="Modals/CreditsModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
+[editable path="Modals/HighScoresModal"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/HelloModal"]
 [editable path="Modals/HelloModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/WebsiteButton"]
 [editable path="Modals/HelloModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/GameDevButton"]
