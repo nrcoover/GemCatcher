@@ -478,7 +478,6 @@ public partial class MainMenuUi : Control
 	private void HandleChildsPlayScoreDisplay()
 	{
 		int highScoreChildsPlay = SaveDataManager.Instance.HighScoreChildsPlay;
-		int highScoreRestoreChildsPlay = SaveDataManager.Instance.HighScoreChildsPlayRestore;
 		int stagesWonChildsPlay = GetStagesWonFromScore(highScoreChildsPlay);
 
 		_childsPlayHighScoreLabel.Text = $"High Score: {highScoreChildsPlay}";
@@ -488,7 +487,6 @@ public partial class MainMenuUi : Control
 	private void HandleNormalScoreDisplay()
 	{
 		int highScoreNormal = SaveDataManager.Instance.HighScoreNormal;
-		int highScoreRestoreNormal = SaveDataManager.Instance.HighScoreNormalRestore;
 		int stagesWonNormal = GetStagesWonFromScore(highScoreNormal);
 
 		_normalHighScoreLabel.Text = $"High Score: {highScoreNormal}";
@@ -498,7 +496,6 @@ public partial class MainMenuUi : Control
 	private void HandleStellarScoreDisplay()
 	{
 		int highScoreStellar = SaveDataManager.Instance.HighScoreStellar;
-		int highScoreRestoreStellar = SaveDataManager.Instance.HighScoreStellarRestore;
 		int stagesWonStellar = GetStagesWonFromScore(highScoreStellar);
 
 		_stellarHighScoreLabel.Text = $"High Score: {highScoreStellar}";
