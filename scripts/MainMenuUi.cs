@@ -461,15 +461,6 @@ public partial class MainMenuUi : Control
 	
   private void HandleHighScoreDisplays()
   {
-		if (SaveDataManager.Instance.HasPlayedGame)
-		{
-			_highScoreContainer.Show();
-		}
-		else
-		{
-			_highScoreContainer.Hide();
-		}
-
     HandleChildsPlayScoreDisplay();
 		HandleNormalScoreDisplay();
 		HandleStellarScoreDisplay();
