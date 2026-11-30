@@ -181,11 +181,31 @@ public partial class SaveDataManager : Node
 		LoadDataFromFile();
 	}
 
+	public void SaveDataForSelectedDifficulty()
+	{
+		var selectedDifficulty = GameManager.Instance.SelectedDifficultyMode;
+
+		switch (selectedDifficulty)
+		{
+			case GameManager.GameDifficulty.CHILDSPLAY:
+				HighScoreChildsPlay = GameManager.Instance.CurrentScore;
+				break;
+
+			case GameManager.GameDifficulty.NORMAL:
+				HighScoreNormal = GameManager.Instance.CurrentScore;
+				break;
+
+			case GameManager.GameDifficulty.STELLAR:
+				HighScoreStellar = GameManager.Instance.CurrentScore;
+				break;
+		}
+	}
+
 	public void ResetSaveData()
 	{
-		ResetChildsPlayHighScore();
-		ResetNormalHighScore();
-		ResetStellarHighScore();
+		ResetChildsPlayHighScore(false);
+		ResetNormalHighScore(false);
+		ResetStellarHighScore(false);
 
 		_isInfiniteModeUnlocked = false;
 
@@ -194,45 +214,81 @@ public partial class SaveDataManager : Node
 		SignalManager.Instance.EmitSaveDataResetSignal();
 	}
 
-	public void ResetChildsPlayHighScore()
+	public void ResetChildsPlayHighScore(bool triggerSave = true)
 	{
 		_highScoreChildsPlay = DEFAULT_SCORE;
+
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
-	public void ResetNormalHighScore()
+	public void ResetNormalHighScore(bool triggerSave = true)
 	{
 		_highScoreNormal = DEFAULT_SCORE;
+
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
-	public void ResetStellarHighScore()
+	public void ResetStellarHighScore(bool triggerSave = true)
 	{
 		_highScoreStellar = DEFAULT_SCORE;
+
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
 	public void RestoreHighScores()
 	{
-		RestoreChildsPlayHighScore();
-		RestoreNormalHighScore();
-		RestoreStellarHighScore();
+		RestoreChildsPlayHighScore(false);
+		RestoreNormalHighScore(false);
+		RestoreStellarHighScore(false);
 
 		SaveDataToFile();
 
 		SignalManager.Instance.EmitSaveDataResetSignal();
 	}
 
-	public void RestoreChildsPlayHighScore()
+	public void RestoreChildsPlayHighScore(bool triggerSave = true)
 	{
 		_highScoreChildsPlay = _highScoreChildsPlayRestore;
+
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
-	public void RestoreNormalHighScore()
+	public void RestoreNormalHighScore(bool triggerSave = true)
 	{
 		_highScoreNormal = _highScoreNormalRestore;
+		
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
-	public void RestoreStellarHighScore()
+	public void RestoreStellarHighScore(bool triggerSave = true)
 	{
 		_highScoreStellar = _highScoreStellarRestore;
+
+		if (triggerSave)
+		{
+			SaveDataToFile();
+			SignalManager.Instance.EmitSaveDataResetSignal();
+		}
 	}
 
 	public void MarkGameAsPlayed()
@@ -249,7 +305,7 @@ public partial class SaveDataManager : Node
 			HasPlayedGame = _hasPlayedGame
 		};
 
-		var highScoreResource = new HighScoreResource
+		var highScoresResource = new HighScoresResource
 		{
 			HighScoreChildsPlay = _highScoreChildsPlay,
 			HighScoreChildsPlayRestore = _highScoreChildsPlayRestore,
@@ -268,7 +324,7 @@ public partial class SaveDataManager : Node
 		{
 			HasPlayedGame = hasPlayedGameResource,
 			InfiniteMode = isInfiniteModeUnlockedResource,
-			HighScore = highScoreResource
+			HighScore = highScoresResource
 		};
 
 		ResourceSaver.Save(containerResource, SAVE_DATA_FILE_PATH);

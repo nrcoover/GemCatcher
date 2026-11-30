@@ -11,8 +11,15 @@ public partial class MainMenuUi : Control
 	[Export] private TextureButton _movesButton;
 	[Export] private TextureButton _quitButton;
 	[Export] private TextureButton _creditsButton;
-	[Export] private TextureButton _resetHighScoreButton;
-	[Export] private TextureButton _restoreHighScoreButton;
+	[Export] private GemButton _highScoresButton;
+	[Export] private GemButton _resetChildsPlayHighScoreButton;
+	[Export] private GemButton _restoreChildsPlayHighScoreButton;
+	[Export] private GemButton _resetNormalHighScoreButton;
+	[Export] private GemButton _restoreNormalHighScoreButton;
+	[Export] private GemButton _resetStellarHighScoreButton;
+	[Export] private GemButton _restoreStellarHighScoreButton;
+	[Export] private GemButton _resetAllHighScoresButton;
+	[Export] private GemButton _restoreAllHighScoresButton;
 	[Export] private GemButton _helloButton;
 	[Export] private GemButton _thankYouButton;
 	[Export] private GemButton _childsPlayModeButton;
@@ -29,6 +36,7 @@ public partial class MainMenuUi : Control
 	[Export] private MenuModal _helloModal;
 	[Export] private MenuModal _playModeModal;
 	[Export] private MenuModal _infiniteModeNodal;
+	[Export] private MenuModal _highScoresModal;
 	
 	[Export] private Label _titleLayer1;
 	[Export] private Label _titleLayer2;
@@ -36,8 +44,12 @@ public partial class MainMenuUi : Control
 	[Export] private Label _titleLayer4;
 	[Export] private Label _titleLayer5;
 	[Export] private Label _titleLayer6;
-	[Export] private Label _highScoreLabel;
-	[Export] private Label _stagesWonLabel;
+	[Export] private Label _childsPlayHighScoreLabel;
+	[Export] private Label _childsPlayStagesWonLabel;
+	[Export] private Label _normalHighScoreLabel;
+	[Export] private Label _normalStagesWonLabel;
+	[Export] private Label _stellarHighScoreLabel;
+	[Export] private Label _stellarStagesWonLabel;
 	[Export] private Label _keysLabel;
 
 	[Export] private Timer _titleTimer;
@@ -80,7 +92,7 @@ public partial class MainMenuUi : Control
 			HideInfiniteModeButton();
 		}
 
-		HandleLabelDisplays();
+		HandleHighScoreDisplays();
 		InitializeTitleColors();
 		HandleLabelTweeningAsync();
 		SetThankYouButtonOriginalColor();
@@ -144,13 +156,21 @@ public partial class MainMenuUi : Control
 		_helloModal.Closed += OnModalClosed;
 		_playModeModal.Closed += OnModalClosed;
 		_infiniteModeNodal.Closed += OnModalClosed;
+		_highScoresModal.Closed += OnModalClosed;
 		_playButton.Pressed += OnPlayClicked;
 		_rulesButton.Pressed += OnRulesClicked;
 		_movesButton.Pressed += OnMovesClicked;
 		_quitButton.Pressed += OnQuitClicked;
 		_creditsButton.Pressed += OnCreditsClicked;
-		_resetHighScoreButton.Pressed += OnResetHighScoreClicked;
-		_restoreHighScoreButton.Pressed += OnRestoreHighScoreClicked;
+		_highScoresButton.Pressed += OnHighScoresClicked;
+		_resetChildsPlayHighScoreButton.Pressed += OnResetChildsPlayHighScoreClicked;
+		_restoreChildsPlayHighScoreButton.Pressed += OnRestoreChildsPlayHighScoreClicked;
+		_resetNormalHighScoreButton.Pressed += OnResetNormalHighScoreClicked;
+		_restoreNormalHighScoreButton.Pressed += OnRestoreNormalHighScoreClicked;
+		_resetStellarHighScoreButton.Pressed += OnResetStellarHighScoreClicked;
+		_restoreStellarHighScoreButton.Pressed += OnRestoreStellarHighScoreClicked;
+		_resetAllHighScoresButton.Pressed += OnResetAllHighScoresClicked;
+		_restoreAllHighScoresButton.Pressed += OnRestoreAllHighScoresClicked;
 		_infiniteModeButton.Pressed += OnInfiniteModeClicked;
 		_helloButton.Pressed += OnHelloClicked;
 		_thankYouButton.Pressed += OnThankYouClicked;
@@ -171,7 +191,7 @@ public partial class MainMenuUi : Control
 
   private void OnSaveDataReset()
   {
-    HandleLabelDisplays();
+    HandleHighScoreDisplays();
 		HandleInfiniteModeButtonDisplay();
 		SetThankYouButtonVisibility();
   }
@@ -258,17 +278,54 @@ public partial class MainMenuUi : Control
 	{
 		OpenModal(_creditsModal);
 	}
+
+	private void OnHighScoresClicked()
+	{
+		OpenModal(_highScoresModal);
+	}
 	
-  private void OnResetHighScoreClicked()
+  private void OnResetChildsPlayHighScoreClicked()
   {
-		CloseAllModals();
-		GameManager.Instance.SetGameModeNormal();
+		// TODO: Reconfigure how Infinite mode sets various properties as available
+		// GameManager.Instance.SetGameModeNormal();
+		SaveDataManager.Instance.ResetChildsPlayHighScore();
+  }
+
+  private void OnRestoreChildsPlayHighScoreClicked()
+  {
+    SaveDataManager.Instance.RestoreChildsPlayHighScore();
+  }
+
+	private void OnResetNormalHighScoreClicked()
+  {
+		// GameManager.Instance.SetGameModeNormal();
+		SaveDataManager.Instance.ResetNormalHighScore();
+  }
+
+  private void OnRestoreNormalHighScoreClicked()
+  {
+    SaveDataManager.Instance.RestoreNormalHighScore();
+  }
+
+	private void OnResetStellarHighScoreClicked()
+  {
+		// GameManager.Instance.SetGameModeNormal();
+		SaveDataManager.Instance.ResetStellarHighScore();
+  }
+
+  private void OnRestoreStellarHighScoreClicked()
+  {
+    SaveDataManager.Instance.RestoreStellarHighScore();
+  }
+
+	private void OnResetAllHighScoresClicked()
+  {
+		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetSaveData();
   }
 
-  private void OnRestoreHighScoreClicked()
+  private void OnRestoreAllHighScoresClicked()
   {
-		CloseAllModals();
     SaveDataManager.Instance.RestoreHighScores();
   }
 
@@ -368,6 +425,7 @@ public partial class MainMenuUi : Control
 		_helloModal.Visible = false;
 		_playModeModal.Visible = false;
 		_infiniteModeNodal.Visible = false;
+		_highScoresModal.Visible = false;
 	}
 
 	private void PlayNormalMode()
@@ -401,30 +459,56 @@ public partial class MainMenuUi : Control
 		_baseColors[label] = label.Modulate;
 	}
 	
-  private void HandleLabelDisplays()
+  private void HandleHighScoreDisplays()
   {
-		_highScoreContainer.Visible = false;
-    var highScore = SaveDataManager.Instance.HighScoreChildsPlay;
-		var highScoreRestore = SaveDataManager.Instance.HighScoreChildsPlayRestore;
-		int stagesWon = highScore / GameManager.STAGE_ADVANCEMENT_INCREMENTOR;
-
-		if (highScore != 0 || highScoreRestore != 0)
+		if (SaveDataManager.Instance.HasPlayedGame)
 		{
-			_highScoreContainer.Visible = true;
-			_highScoreLabel.Text = $"High Score: {highScore}";
-			_stagesWonLabel.Text = $"Stages Won: {stagesWon}";
-			_stagesWonLabel.Visible = SaveDataManager.Instance.IsInfiniteModeUnlocked;
-
-			if (highScoreRestore == 0)
-			{
-				_restoreHighScoreButton.Visible = false;
-			}
-			else
-			{
-				_restoreHighScoreButton.Visible = true;
-			}
+			_highScoreContainer.Show();
 		}
+		else
+		{
+			_highScoreContainer.Hide();
+		}
+
+    HandleChildsPlayScoreDisplay();
+		HandleNormalScoreDisplay();
+		HandleStellarScoreDisplay();
   }
+
+	private void HandleChildsPlayScoreDisplay()
+	{
+		int highScoreChildsPlay = SaveDataManager.Instance.HighScoreChildsPlay;
+		int highScoreRestoreChildsPlay = SaveDataManager.Instance.HighScoreChildsPlayRestore;
+		int stagesWonChildsPlay = GetStagesWonFromScore(highScoreChildsPlay);
+
+		_childsPlayHighScoreLabel.Text = $"High Score: {highScoreChildsPlay}";
+		_childsPlayStagesWonLabel.Text = $"Stages Won: {stagesWonChildsPlay}";
+	}
+
+	private void HandleNormalScoreDisplay()
+	{
+		int highScoreNormal = SaveDataManager.Instance.HighScoreNormal;
+		int highScoreRestoreNormal = SaveDataManager.Instance.HighScoreNormalRestore;
+		int stagesWonNormal = GetStagesWonFromScore(highScoreNormal);
+
+		_normalHighScoreLabel.Text = $"High Score: {highScoreNormal}";
+		_normalStagesWonLabel.Text = $"Stages Won: {stagesWonNormal}";
+	}
+
+	private void HandleStellarScoreDisplay()
+	{
+		int highScoreStellar = SaveDataManager.Instance.HighScoreStellar;
+		int highScoreRestoreStellar = SaveDataManager.Instance.HighScoreStellarRestore;
+		int stagesWonStellar = GetStagesWonFromScore(highScoreStellar);
+
+		_stellarHighScoreLabel.Text = $"High Score: {highScoreStellar}";
+		_stellarStagesWonLabel.Text = $"Stages Won: {stagesWonStellar}";
+	}
+
+	private int GetStagesWonFromScore(int score)
+	{
+		return score / GameManager.STAGE_ADVANCEMENT_INCREMENTOR;
+	}
 
 	private void HandleInfiniteModeButtonDisplay()
 	{

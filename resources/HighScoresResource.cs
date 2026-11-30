@@ -1,7 +1,7 @@
 using Godot;
 
 [GlobalClass]
-public partial class HighScoreResource : Resource
+public partial class HighScoresResource : Resource
 {
 	private int _highScoreChildsPlay;
 	private int _highScoreChildsPlayRestore;

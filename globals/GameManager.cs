@@ -2,11 +2,12 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
-// TODO: Update save structure to support multiple high scores for each level of difficulty;
 // TODO: Fix spacing issue on Play Modal and Infinite Play Modal;
 // TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
+// TODO: Dynamically adjust play modal description
+// TODO: Cast black hole as grouped name for object that needs to be stopped.
 
 public partial class GameManager : Node
 {

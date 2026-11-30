@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://cubv40p7fxyh5"]
+[gd_scene load_steps=12 format=3 uid="uid://cubv40p7fxyh5"]
 
 [ext_resource type="Script" uid="uid://roupoeg0m343" path="res://scripts/MainMenuUi.cs" id="1_it30p"]
 [ext_resource type="PackedScene" uid="uid://dqthwsums7jjw" path="res://scenes/GemButton.tscn" id="3_pqhkh"]
@@ -10,13 +10,19 @@
 [ext_resource type="AudioStream" uid="uid://d2nbwve0egbq5" path="res://assets/audio/dialogue/developer/thank-you.mp3" id="7_it30p"]
 [ext_resource type="Script" uid="uid://g7ys2laef6o4" path="res://scripts/GemLinkButton.cs" id="8_7mmql"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_7mmql"]
+font = ExtResource("5_gh1cy")
+font_size = 28
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(1.25, 1.25)
+
 [sub_resource type="LabelSettings" id="LabelSettings_it30p"]
 font = ExtResource("5_gh1cy")
 font_size = 22
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.25, 1.25)
 
-[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_resetHighScoreButton", "_restoreHighScoreButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeNodal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_highScoreLabel", "_stagesWonLabel", "_keysLabel", "_titleTimer", "_titleContainer", "_highScoreContainer", "_thankYouAudio")]
+[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_highScoresButton", "_resetChildsPlayHighScoreButton", "_restoreChildsPlayHighScoreButton", "_resetNormalHighScoreButton", "_restoreNormalHighScoreButton", "_resetStellarHighScoreButton", "_restoreStellarHighScoreButton", "_resetAllHighScoresButton", "_restoreAllHighScoresButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeNodal", "_highScoresModal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_childsPlayHighScoreLabel", "_childsPlayStagesWonLabel", "_normalHighScoreLabel", "_normalStagesWonLabel", "_stellarHighScoreLabel", "_stellarStagesWonLabel", "_keysLabel", "_titleTimer", "_titleContainer", "_highScoreContainer", "_thankYouAudio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -33,8 +39,15 @@ _rulesButton = NodePath("MainMenuControls/MarginButtons/HBoxButtons/RulesButton"
 _movesButton = NodePath("MainMenuControls/MarginButtons/HBoxButtons/MovesButton")
 _quitButton = NodePath("MainMenuControls/MarginButtons/HBoxButtons/QuitButton")
 _creditsButton = NodePath("MainMenuControls/MarginButtons/HBoxButtons/CreditsButton")
-_resetHighScoreButton = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton")
-_restoreHighScoreButton = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/RestoreButton")
+_highScoresButton = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/HighScoresButton")
+_resetChildsPlayHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
+_restoreChildsPlayHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton")
+_resetNormalHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalResetButton")
+_restoreNormalHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalRestoreButton")
+_resetStellarHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarResetButton")
+_restoreStellarHighScoreButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarRestoreButton")
+_resetAllHighScoresButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/ResetAllButton")
+_restoreAllHighScoresButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/RestoreAllButton")
 _helloButton = NodePath("MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/HelloButton")
 _thankYouButton = NodePath("MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/ThankYouButton")
 _childsPlayModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton")
@@ -50,14 +63,19 @@ _creditsModal = NodePath("Modals/CreditsModal")
 _helloModal = NodePath("Modals/HelloModal")
 _playModeModal = NodePath("Modals/PlayModeModal")
 _infiniteModeNodal = NodePath("Modals/InfiniteModeModal")
+_highScoresModal = NodePath("Modals/HighScoresModal")
 _titleLayer1 = NodePath("MarginContainer/TitleContainer/TitleAlpha")
 _titleLayer2 = NodePath("MarginContainer/TitleContainer/TitleAlpha2")
 _titleLayer3 = NodePath("MarginContainer/TitleContainer/TitleAlpha3")
 _titleLayer4 = NodePath("MarginContainer/TitleContainer/TitleAlpha4")
 _titleLayer5 = NodePath("MarginContainer/TitleContainer/TitleAlpha5")
 _titleLayer6 = NodePath("MarginContainer/TitleContainer/TitleAlpha6")
-_highScoreLabel = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxLabels/VBoxContainer/HighScoreLabel")
-_stagesWonLabel = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxLabels/VBoxContainer/StagesWonLabel")
+_childsPlayHighScoreLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxLabels/VBoxContainer/ChildsPlayHighScoreLabel")
+_childsPlayStagesWonLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxLabels/VBoxContainer/ChildsPlayStagesWonLabel")
+_normalHighScoreLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxLabels/VBoxContainer/NormalHighScoreLabel")
+_normalStagesWonLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxLabels/VBoxContainer/NormalStagesWonLabel")
+_stellarHighScoreLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer/StellarHighScoreLabel")
+_stellarStagesWonLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer/StellarStagesWonLabel")
 _keysLabel = NodePath("Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions/VBoxContainer2/Keys")
 _titleTimer = NodePath("TitleTimer")
 _titleContainer = NodePath("MarginContainer/TitleContainer")
@@ -234,7 +252,6 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../RulesButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../QuitButton")
-focus_neighbor_bottom = NodePath("../../../MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton")
 focus_next = NodePath("../QuitButton")
 focus_previous = NodePath("../RulesButton")
 texture_disabled = ExtResource("4_56fvm")
@@ -248,7 +265,6 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../MovesButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../CreditsButton")
-focus_neighbor_bottom = NodePath("../../../MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton")
 focus_next = NodePath("../CreditsButton")
 focus_previous = NodePath("../MovesButton")
 texture_disabled = ExtResource("4_56fvm")
@@ -262,8 +278,6 @@ layout_mode = 2
 focus_neighbor_left = NodePath("../QuitButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath(".")
-focus_neighbor_bottom = NodePath("../../../MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton")
-focus_next = NodePath("../../../MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton")
 focus_previous = NodePath("../QuitButton")
 texture_disabled = ExtResource("4_56fvm")
 
@@ -293,63 +307,21 @@ theme_override_constants/separation = 8
 layout_mode = 2
 size_flags_horizontal = 8
 
-[node name="HBoxLabels" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-theme_override_constants/separation = 4
-
-[node name="VBoxContainer" type="VBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxLabels"]
-layout_mode = 2
-
-[node name="HighScoreLabel" type="Label" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxLabels/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "High Score: xxx"
-label_settings = ExtResource("5_7v7mi")
-
-[node name="StagesWonLabel" type="Label" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxLabels/VBoxContainer"]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 8
-text = "Stages Won: xxx"
-label_settings = SubResource("LabelSettings_it30p")
-
-[node name="VSeparator" type="VSeparator" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
-self_modulate = Color(1, 1, 1, 0)
-layout_mode = 2
-theme_override_constants/separation = 8
-
 [node name="HBoxButtons" type="HBoxContainer" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_constants/separation = 16
 
-[node name="ResetButton" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons" instance=ExtResource("3_pqhkh")]
-self_modulate = Color(0.53333336, 1, 0.8, 1)
-layout_mode = 2
-focus_neighbor_left = NodePath("../../../../VBoxDeveloper/HBoxContainer/ThankYouButton")
-focus_neighbor_top = NodePath("../../../../../MarginButtons/HBoxButtons/CreditsButton")
-focus_neighbor_right = NodePath("../RestoreButton")
-focus_next = NodePath("../RestoreButton")
-focus_previous = NodePath("../../../../VBoxDeveloper/HBoxContainer/ThankYouButton")
-texture_disabled = ExtResource("4_56fvm")
-
-[node name="ButtonLabel" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton" index="0"]
-text = "Reset"
-
-[node name="RestoreButton" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="HighScoresButton" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(0.53333336, 0.53333336, 1, 1)
 layout_mode = 2
-focus_neighbor_left = NodePath("../ResetButton")
 focus_neighbor_top = NodePath("../../../../../MarginButtons/HBoxButtons/CreditsButton")
-focus_previous = NodePath("../ResetButton")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/RestoreButton" index="0"]
-text = "Restore"
+[node name="ButtonLabel" parent="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/HighScoresButton" index="0"]
+text = "High
+Scores"
 
 [node name="VBoxDeveloper" type="VBoxContainer" parent="MainMenuControls/MarginHighScore"]
 layout_mode = 2
@@ -377,8 +349,6 @@ self_modulate = Color(0.53333336, 1, 1, 1)
 layout_mode = 2
 focus_neighbor_left = NodePath("../HelloButton")
 focus_neighbor_top = NodePath("../../../../MarginButtons/HBoxButtons/PlayButton")
-focus_neighbor_right = NodePath("../../../VBoxScore/HBoxScore/HBoxButtons/ResetButton")
-focus_next = NodePath("../../../VBoxScore/HBoxScore/HBoxButtons/ResetButton")
 focus_previous = NodePath("../HelloButton")
 
 [node name="ButtonLabel" parent="MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/ThankYouButton" index="0"]
@@ -630,30 +600,295 @@ horizontal_alignment = 3
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="HighScoresModal" parent="Modals" instance=ExtResource("4_h6icy")]
+visible = false
 layout_mode = 1
 
 [node name="VBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner" index="0"]
 size_flags_horizontal = 4
 
 [node name="Title" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
-text = "RULES"
+text = "HIGH SCORES"
 
 [node name="HBoxInstructions" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="1"]
+visible = false
 size_flags_horizontal = 4
 
 [node name="Instructions" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
+visible = false
 size_flags_horizontal = 4
-text = "1. Catch as many gems as you can.
-2. Don't let your paddle's boosters overheat.
-3. Look out for special gems that grant extra abilities.
-4. Collect 25 gems to advance to the next stage.
-5. Complete all stages to win and unlock Infinite Mode.
-6. Press \"B\" during victory stage to experience some fun.
-7. Eat your vegetables. 
-    (...I mean actually, like in real life;
-    there are no vegetables in this game.)"
+text = ""
 
-[node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
+[node name="ChildsPlayHighScores" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ChildsPlayTitleLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Child's Play"
+label_settings = SubResource("LabelSettings_7mmql")
+
+[node name="VSeparator" type="VSeparator" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 36
+
+[node name="HBoxLabels" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxLabels"]
+layout_mode = 2
+
+[node name="ChildsPlayHighScoreLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "High Score: xxx"
+label_settings = ExtResource("5_7v7mi")
+
+[node name="ChildsPlayStagesWonLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Stages Won: xxx"
+label_settings = SubResource("LabelSettings_it30p")
+
+[node name="HBoxButtons" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="ChildsPlayResetButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 1, 0.8, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath(".")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../ChildsPlayRestoreButton")
+focus_neighbor_bottom = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
+focus_next = NodePath("../ChildsPlayRestoreButton")
+focus_previous = NodePath(".")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton" index="0"]
+text = "Reset"
+
+[node name="ChildsPlayRestoreButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 0.53333336, 1, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../ChildsPlayResetButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
+focus_neighbor_bottom = NodePath("../../../NormalHighScores/HBoxButtons/NormalRestoreButton")
+focus_next = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
+focus_previous = NodePath("../ChildsPlayResetButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton" index="0"]
+text = "Restore"
+
+[node name="NormalHighScores" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="3"]
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NormalTitleLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Normal"
+label_settings = SubResource("LabelSettings_7mmql")
+
+[node name="VSeparator" type="VSeparator" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 36
+
+[node name="HBoxLabels" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxLabels"]
+layout_mode = 2
+
+[node name="NormalHighScoreLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "High Score: xxx"
+label_settings = ExtResource("5_7v7mi")
+
+[node name="NormalStagesWonLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Stages Won: xxx"
+label_settings = SubResource("LabelSettings_it30p")
+
+[node name="HBoxButtons" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="NormalResetButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 1, 0.8, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton")
+focus_neighbor_top = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
+focus_neighbor_right = NodePath("../NormalRestoreButton")
+focus_neighbor_bottom = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_next = NodePath("../NormalRestoreButton")
+focus_previous = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalResetButton" index="0"]
+text = "Reset"
+
+[node name="NormalRestoreButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 0.53333336, 1, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../NormalResetButton")
+focus_neighbor_top = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton")
+focus_neighbor_right = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_neighbor_bottom = NodePath("../../../StellarHighScores/HBoxButtons/StellarRestoreButton")
+focus_next = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_previous = NodePath("../NormalResetButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalRestoreButton" index="0"]
+text = "Restore"
+
+[node name="StellarHighScores" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="4"]
+custom_minimum_size = Vector2(510, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Title" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StellarTitleLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Stellar"
+label_settings = SubResource("LabelSettings_7mmql")
+
+[node name="VSeparator" type="VSeparator" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/Title"]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_constants/separation = 36
+
+[node name="HBoxLabels" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_constants/separation = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels"]
+layout_mode = 2
+
+[node name="StellarHighScoreLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = "High Score: xxx"
+label_settings = ExtResource("5_7v7mi")
+
+[node name="StellarStagesWonLabel" type="Label" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 10
+text = "Stages Won: xxx"
+label_settings = SubResource("LabelSettings_it30p")
+
+[node name="HBoxButtons" type="HBoxContainer" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_constants/separation = 16
+
+[node name="StellarResetButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 1, 0.8, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../../../NormalHighScores/HBoxButtons/NormalRestoreButton")
+focus_neighbor_top = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
+focus_neighbor_right = NodePath("../StellarRestoreButton")
+focus_neighbor_bottom = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
+focus_next = NodePath("../StellarRestoreButton")
+focus_previous = NodePath("../../../NormalHighScores/HBoxButtons/NormalRestoreButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarResetButton" index="0"]
+text = "Reset"
+
+[node name="StellarRestoreButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 0.53333336, 1, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../StellarResetButton")
+focus_neighbor_top = NodePath("../../../NormalHighScores/HBoxButtons/NormalRestoreButton")
+focus_neighbor_right = NodePath("../../../HBoxButtonWrapper/HBoxButton/ResetAllButton")
+focus_neighbor_bottom = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
+focus_next = NodePath("../../../HBoxButtonWrapper/HBoxButton/ResetAllButton")
+focus_previous = NodePath("../StellarResetButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarRestoreButton" index="0"]
+text = "Restore"
+
+[node name="HBoxButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper" index="0"]
+theme_override_constants/separation = 24
+
+[node name="ResetAllButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 1, 0.8, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../../../StellarHighScores/HBoxButtons/StellarRestoreButton")
+focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_neighbor_right = NodePath("../RestoreAllButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../RestoreAllButton")
+focus_previous = NodePath("../../../StellarHighScores/HBoxButtons/StellarRestoreButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/ResetAllButton" index="0"]
+text = "Reset
+All"
+
+[node name="RestoreAllButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="1" instance=ExtResource("3_pqhkh")]
+self_modulate = Color(0.53333336, 0.53333336, 1, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../ResetAllButton")
+focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_neighbor_right = NodePath("../CloseButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../CloseButton")
+focus_previous = NodePath("../ResetAllButton")
+texture_disabled = ExtResource("4_56fvm")
+
+[node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/RestoreAllButton" index="0"]
+text = "Restore
+All"
+
+[node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="2"]
+focus_neighbor_left = NodePath("../RestoreAllButton")
+focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_previous = NodePath("../RestoreAllButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="HelloModal" parent="Modals" instance=ExtResource("4_h6icy")]
@@ -761,8 +996,7 @@ stream = ExtResource("7_it30p")
 [editable path="MainMenuControls/MarginButtons/HBoxButtons/MovesButton"]
 [editable path="MainMenuControls/MarginButtons/HBoxButtons/QuitButton"]
 [editable path="MainMenuControls/MarginButtons/HBoxButtons/CreditsButton"]
-[editable path="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/ResetButton"]
-[editable path="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/RestoreButton"]
+[editable path="MainMenuControls/MarginHighScore/VBoxScore/HBoxScore/HBoxButtons/HighScoresButton"]
 [editable path="MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/HelloButton"]
 [editable path="MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/ThankYouButton"]
 [editable path="Modals/PlayModeModal"]
@@ -782,6 +1016,14 @@ stream = ExtResource("7_it30p")
 [editable path="Modals/CreditsModal"]
 [editable path="Modals/CreditsModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/HighScoresModal"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayRestoreButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalResetButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/NormalHighScores/HBoxButtons/NormalRestoreButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarResetButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxButtons/StellarRestoreButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/ResetAllButton"]
+[editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/RestoreAllButton"]
 [editable path="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/HelloModal"]
 [editable path="Modals/HelloModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/WebsiteButton"]
