@@ -57,6 +57,8 @@ public partial class MainMenuUi : Control
 	[Export] private Timer _titleTimer;
 	[Export] private Control _titleContainer;
 	[Export] private HBoxContainer _highScoreContainer;
+	[Export] private HBoxContainer _normalPlayModeButtonsContainer;
+	[Export] private HBoxContainer _infinitePlayModeButtonsContainer;
 
 	[Export] private AudioStreamPlayer _thankYouAudio;
 
@@ -66,6 +68,7 @@ public partial class MainMenuUi : Control
 	private bool _isAnimatingTitle = false;
 	private bool _isFirstAnimationRun = false;
 	private bool _isDifficultySelectionActive = false;
+	private bool _isCursorWithinButtonsBox = false;
 
 	private Color _thankYouButtonOriginalColor;
 
@@ -198,6 +201,10 @@ public partial class MainMenuUi : Control
 		_infiniteChildsPlayModeButton.Pressed += OnInfiniteChildsPlayModeClicked;
 		_infiniteNormalModeButton.Pressed += OnInfiniteNormalPlayModeClicked;
 		_infiniteStellarModeButton.Pressed += OnInfiniteStellarPlayModeClicked;
+		_normalPlayModeButtonsContainer.MouseEntered += OnMouseEnteredButtonsContainer;
+		_infinitePlayModeButtonsContainer.MouseEntered += OnMouseEnteredButtonsContainer;
+		_normalPlayModeButtonsContainer.MouseExited += OnMouseExitedButtonsContainer;
+		_infinitePlayModeButtonsContainer.MouseExited += OnMouseExitedButtonsContainer;
 	}
 
 	public void UnsubscribeFromSignals()
@@ -225,6 +232,10 @@ public partial class MainMenuUi : Control
 		{
 			ClearAllFocus();
 			return;
+		}
+		else
+		{
+			_isCursorWithinButtonsBox = false;
 		}
 
 		if (_activeModal != null)
@@ -433,6 +444,16 @@ public partial class MainMenuUi : Control
 	private void OnThankYouAudioFinished()
 	{
 		ResetThankYouButton();
+	}
+
+	private void OnMouseEnteredButtonsContainer()
+	{
+		_isCursorWithinButtonsBox = true;
+	}
+
+	private void OnMouseExitedButtonsContainer()
+	{
+		_isCursorWithinButtonsBox = false;
 	}
 
 #endregion
@@ -699,7 +720,11 @@ public partial class MainMenuUi : Control
 
 	private void HandleGameDifficultyDescription(Control control)
 	{
-		GD.Print("Focus Control: " + control);
+		if (control is not TextureButton && _isCursorWithinButtonsBox)
+		{
+			return;
+		}
+
 		if (control == _childsPlayModeButton)
 		{
 			_normalGameplayDescription.Text = Constants.DifficultyDescription.ChildsPlay;

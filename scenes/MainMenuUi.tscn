@@ -22,7 +22,7 @@ font_size = 22
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.25, 1.25)
 
-[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_highScoresButton", "_resetChildsPlayHighScoreButton", "_restoreChildsPlayHighScoreButton", "_resetNormalHighScoreButton", "_restoreNormalHighScoreButton", "_resetStellarHighScoreButton", "_restoreStellarHighScoreButton", "_resetAllHighScoresButton", "_restoreAllHighScoresButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeModal", "_highScoresModal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_childsPlayHighScoreLabel", "_childsPlayStagesWonLabel", "_normalHighScoreLabel", "_normalStagesWonLabel", "_stellarHighScoreLabel", "_stellarStagesWonLabel", "_keysLabel", "_normalGameplayDescription", "_infiniteGameplayDescription", "_titleTimer", "_titleContainer", "_highScoreContainer", "_thankYouAudio")]
+[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_highScoresButton", "_resetChildsPlayHighScoreButton", "_restoreChildsPlayHighScoreButton", "_resetNormalHighScoreButton", "_restoreNormalHighScoreButton", "_resetStellarHighScoreButton", "_restoreStellarHighScoreButton", "_resetAllHighScoresButton", "_restoreAllHighScoresButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeModal", "_highScoresModal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_childsPlayHighScoreLabel", "_childsPlayStagesWonLabel", "_normalHighScoreLabel", "_normalStagesWonLabel", "_stellarHighScoreLabel", "_stellarStagesWonLabel", "_keysLabel", "_normalGameplayDescription", "_infiniteGameplayDescription", "_titleTimer", "_titleContainer", "_highScoreContainer", "_normalPlayModeButtonsContainer", "_infinitePlayModeButtonsContainer", "_thankYouAudio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -50,12 +50,12 @@ _resetAllHighScoresButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/M
 _restoreAllHighScoresButton = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/RestoreAllButton")
 _helloButton = NodePath("MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/HelloButton")
 _thankYouButton = NodePath("MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/ThankYouButton")
-_childsPlayModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton")
-_normalModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton")
-_stellarModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton")
-_infiniteChildsPlayModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteChildsPlayModeButton")
-_infiniteNormalModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton")
-_infiniteStellarModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton")
+_childsPlayModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/ChildsPlayModeButton")
+_normalModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/NormalModeButton")
+_stellarModeButton = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/StellarModeButton")
+_infiniteChildsPlayModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteChildsPlayModeButton")
+_infiniteNormalModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteNormalModeButton")
+_infiniteStellarModeButton = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteStellarModeButton")
 _modalControls = NodePath("Modals")
 _movesModal = NodePath("Modals/MovesModal")
 _rulesModal = NodePath("Modals/RulesModal")
@@ -82,6 +82,8 @@ _infiniteGameplayDescription = NodePath("Modals/InfiniteModeModal/MarginOuter/Pa
 _titleTimer = NodePath("TitleTimer")
 _titleContainer = NodePath("MarginContainer/TitleContainer")
 _highScoreContainer = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore")
+_normalPlayModeButtonsContainer = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons")
+_infinitePlayModeButtonsContainer = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons")
 _thankYouAudio = NodePath("ThankYou")
 
 [node name="CenterMarker" type="Label" parent="."]
@@ -378,13 +380,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 
-[node name="HBoxButtons" type="HBoxContainer" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper"]
+[node name="HBoxNormalPlayButtons" type="HBoxContainer" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 24
 
-[node name="ChildsPlayModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="ChildsPlayModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(0.53333336, 0.8, 1, 1)
 layout_mode = 2
 focus_neighbor_left = NodePath(".")
@@ -395,11 +397,11 @@ focus_next = NodePath("../NormalModeButton")
 focus_previous = NodePath(".")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/ChildsPlayModeButton" index="0"]
 text = "Child's
 Play"
 
-[node name="NormalModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="NormalModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons" instance=ExtResource("3_pqhkh")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../ChildsPlayModeButton")
 focus_neighbor_top = NodePath(".")
@@ -409,10 +411,10 @@ focus_next = NodePath("../StellarModeButton")
 focus_previous = NodePath("../ChildsPlayModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/NormalModeButton" index="0"]
 text = "Normal"
 
-[node name="StellarModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="StellarModeButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(1, 1, 0.53333336, 1)
 layout_mode = 2
 focus_neighbor_left = NodePath("../NormalModeButton")
@@ -423,7 +425,7 @@ focus_next = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 focus_previous = NodePath("../NormalModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/StellarModeButton" index="0"]
 text = "Stellar"
 
 [node name="HBoxInstructions" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
@@ -449,9 +451,9 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="CloseButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
-focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton")
-focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton")
-focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton")
+focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/NormalModeButton")
+focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/ChildsPlayModeButton")
+focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/StellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="InfiniteModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
@@ -466,13 +468,13 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 3
 
-[node name="HBoxButtons" type="HBoxContainer" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper"]
+[node name="HBoxInfinitePlayButtons" type="HBoxContainer" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 theme_override_constants/separation = 24
 
-[node name="InfiniteChildsPlayModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="InfiniteChildsPlayModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(0.53333336, 0.8, 1, 1)
 layout_mode = 2
 focus_neighbor_left = NodePath(".")
@@ -483,11 +485,11 @@ focus_next = NodePath("../InfiniteNormalModeButton")
 focus_previous = NodePath(".")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteChildsPlayModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteChildsPlayModeButton" index="0"]
 text = "Child's
 Play"
 
-[node name="InfiniteNormalModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="InfiniteNormalModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons" instance=ExtResource("3_pqhkh")]
 layout_mode = 2
 focus_neighbor_left = NodePath("../InfiniteChildsPlayModeButton")
 focus_neighbor_top = NodePath(".")
@@ -497,10 +499,10 @@ focus_next = NodePath("../InfiniteStellarModeButton")
 focus_previous = NodePath("../InfiniteChildsPlayModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteNormalModeButton" index="0"]
 text = "Normal"
 
-[node name="InfiniteStellarModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons" instance=ExtResource("3_pqhkh")]
+[node name="InfiniteStellarModeButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(1, 1, 0.53333336, 1)
 layout_mode = 2
 focus_neighbor_left = NodePath("../InfiniteNormalModeButton")
@@ -511,7 +513,7 @@ focus_next = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 focus_previous = NodePath("../InfiniteNormalModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
-[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton" index="0"]
+[node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteStellarModeButton" index="0"]
 text = "Stellar"
 
 [node name="HBoxInstructions" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
@@ -537,9 +539,9 @@ horizontal_alignment = 1
 autowrap_mode = 3
 
 [node name="CloseButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
-focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton")
-focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteChildsPlayModeButton")
-focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton")
+focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteNormalModeButton")
+focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteChildsPlayModeButton")
+focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteStellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="RulesModal" parent="Modals" instance=ExtResource("4_h6icy")]
@@ -1048,14 +1050,14 @@ stream = ExtResource("7_it30p")
 [editable path="MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/HelloButton"]
 [editable path="MainMenuControls/MarginHighScore/VBoxDeveloper/HBoxContainer/ThankYouButton"]
 [editable path="Modals/PlayModeModal"]
-[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton"]
-[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton"]
-[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton"]
+[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/ChildsPlayModeButton"]
+[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/NormalModeButton"]
+[editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons/StellarModeButton"]
 [editable path="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/InfiniteModeModal"]
-[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteChildsPlayModeButton"]
-[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton"]
-[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton"]
+[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteChildsPlayModeButton"]
+[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteNormalModeButton"]
+[editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons/InfiniteStellarModeButton"]
 [editable path="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
 [editable path="Modals/RulesModal"]
 [editable path="Modals/RulesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
