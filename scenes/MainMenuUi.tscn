@@ -367,6 +367,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PlayModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
+visible = false
 layout_mode = 1
 
 [node name="Title" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
@@ -449,6 +450,7 @@ autowrap_mode = 3
 
 [node name="CloseButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
 focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton")
+focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/ChildsPlayModeButton")
 focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
@@ -536,6 +538,7 @@ autowrap_mode = 3
 
 [node name="CloseButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
 focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton")
+focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteChildsPlayModeButton")
 focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
@@ -927,6 +930,7 @@ All"
 [node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="2"]
 focus_neighbor_left = NodePath("../RestoreAllButton")
 focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_next = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
 focus_previous = NodePath("../RestoreAllButton")
 texture_disabled = ExtResource("4_56fvm")
 
@@ -1024,6 +1028,11 @@ Url = "https://open.spotify.com/artist/3rRZlHaSwLeTRIm3CPQTcf"
 text = "Spotify"
 
 [node name="CloseButton" parent="Modals/HelloModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
+focus_neighbor_left = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/SpotifyButton")
+focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/FacebookButton")
+focus_neighbor_right = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/WebsiteButton")
+focus_next = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/WebsiteButton")
+focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/SpotifyButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="ThankYou" type="AudioStreamPlayer" parent="."]
