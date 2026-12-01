@@ -5,7 +5,6 @@ using Godot;
 // TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
-// TODO: Investigate Button Flash bug: buttons continue to flash after their respective modal has been closed.
 
 public partial class GameManager : Node
 {

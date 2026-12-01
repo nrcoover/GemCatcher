@@ -70,8 +70,6 @@ public partial class MainMenuUi : Control
 	private bool _isDifficultySelectionActive = false;
 	private bool _isCursorWithinButtonsBox = false;
 
-	private Color _thankYouButtonOriginalColor;
-
 	private Control _lastFocusedControl;
 	private readonly Dictionary<Control, Control.FocusModeEnum> _savedFocusModes = new();
 	private MenuModal _activeModal;
@@ -101,7 +99,6 @@ public partial class MainMenuUi : Control
 		HandleHighScoreDisplays();
 		InitializeTitleColors();
 		HandleLabelTweeningAsync();
-		SetThankYouButtonOriginalColor();
 		SetThankYouButtonVisibility();
 		SetHelloButtonVisibility();
 		ResetThankYouButton();
@@ -431,13 +428,8 @@ public partial class MainMenuUi : Control
 	private void OnThankYouClicked()
 	{
 		CloseAllModals();
-		_thankYouButton.Disabled = true;
-		_thankYouButton.KillFlashTween();
 
-		_thankYouButton.SelfModulate = new Color(
-			Helper.GetColorFromHexCode(Constants.CustomColors.DisabledGray)
-		);
-
+		_thankYouButton.DisableButton();
 		_thankYouAudio.Play();
 	}
 
@@ -563,11 +555,6 @@ public partial class MainMenuUi : Control
 		_infiniteModeButton.Show();
 	}
 
-	private void SetThankYouButtonOriginalColor()
-	{
-		_thankYouButtonOriginalColor = _thankYouButton.SelfModulate;
-	}
-
 	private void SetThankYouButtonVisibility()
 	{
 		_thankYouButton.Visible = SaveDataManager.Instance.IsInfiniteModeUnlocked;
@@ -580,8 +567,7 @@ public partial class MainMenuUi : Control
 
 	private void ResetThankYouButton()
 	{
-		_thankYouButton.Disabled = false;
-		_thankYouButton.SelfModulate = _thankYouButtonOriginalColor;
+		_thankYouButton.EnableButton();
 	}
 
 #endregion
