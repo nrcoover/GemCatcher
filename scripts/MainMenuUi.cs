@@ -432,7 +432,7 @@ public partial class MainMenuUi : Control
 	{
 		CloseAllModals();
 		_thankYouButton.Disabled = true;
-		_thankYouButton.KillSpinTwin();
+		_thankYouButton.KillFlashTween();
 
 		_thankYouButton.SelfModulate = new Color(
 			Helper.GetColorFromHexCode(Constants.CustomColors.DisabledGray)

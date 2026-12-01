@@ -7,7 +7,7 @@ public partial class GemButton : TextureButton
 	[Export] public float _flashSpeed = 0.35f; 
 	[Export] public AudioStreamPlayer2D _sparkleSound;
     
-	private Tween _spinTween;
+	private Tween _flashTween;
 	private Color _originalColor;
 
 	public override void _Ready()
@@ -21,9 +21,9 @@ public partial class GemButton : TextureButton
 		_originalColor = SelfModulate;
 	}
 
-	public void KillSpinTwin()
+	public void KillFlashTween()
 	{
-		_spinTween?.Kill();
+		_flashTween?.Kill();
 	}
 
 	protected virtual void SubscribeToSignals()
@@ -68,30 +68,30 @@ public partial class GemButton : TextureButton
 
 		PlaySparkleSound();
 
-		_spinTween = CreateTween();
+		_flashTween = CreateTween();
 		Color flashColor = _originalColor.Lightened(0.65f);
 		
-		_spinTween.TweenProperty(
+		_flashTween.TweenProperty(
 			this,
 			PropertyName.SelfModulate.ToString(),
 			flashColor,
 			_flashSpeed
 		);
 
-		_spinTween.TweenProperty(
+		_flashTween.TweenProperty(
 			this,
 			PropertyName.SelfModulate.ToString(),
 			_originalColor,
 			_flashSpeed
 		);
 							
-		_spinTween.SetLoops(0); 
+		_flashTween.SetLoops(0); 
 	}
 
   private void OnFocusExited()
 	{
 		SetParticleEmission(false);
-		KillSpinTwin();
+		KillFlashTween();
 
 		if (Disabled)
 		{
