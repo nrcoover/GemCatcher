@@ -35,7 +35,7 @@ public partial class MainMenuUi : Control
 	[Export] private MenuModal _creditsModal;
 	[Export] private MenuModal _helloModal;
 	[Export] private MenuModal _playModeModal;
-	[Export] private MenuModal _infiniteModeNodal;
+	[Export] private MenuModal _infiniteModeModal;
 	[Export] private MenuModal _highScoresModal;
 	
 	[Export] private Label _titleLayer1;
@@ -51,6 +51,8 @@ public partial class MainMenuUi : Control
 	[Export] private Label _stellarHighScoreLabel;
 	[Export] private Label _stellarStagesWonLabel;
 	[Export] private Label _keysLabel;
+	[Export] private Label _normalGameplayDescription;
+	[Export] private Label _infiniteGameplayDescription;
 
 	[Export] private Timer _titleTimer;
 	[Export] private Control _titleContainer;
@@ -63,6 +65,7 @@ public partial class MainMenuUi : Control
 
 	private bool _isAnimatingTitle = false;
 	private bool _isFirstAnimationRun = false;
+	private bool _isDifficultySelectionActive = false;
 
 	private Color _thankYouButtonOriginalColor;
 
@@ -103,11 +106,25 @@ public partial class MainMenuUi : Control
 
 	public override void _Process(double delta)
 	{
-		Control focused = GetViewport().GuiGetFocusOwner();
+		Control focused = null;
+
+		if (UIInputManager.Instance.CurrentMode == UIInputManager.InputMode.MouseKeyboard)
+		{
+			focused = GetViewport().GuiGetHoveredControl();
+		}
+		else if (UIInputManager.Instance.CurrentMode == UIInputManager.InputMode.Gamepad)
+		{
+			focused = GetViewport().GuiGetFocusOwner();
+		}
 
 		if (focused != null && CustomDebug.IsDebugging)
 		{
 			GD.Print($"GUI FOCUS: {focused.Name}");
+		}
+
+		if (_isDifficultySelectionActive)
+		{
+			HandleGameDifficultyDescription(focused);
 		}
 	}
 
@@ -155,7 +172,7 @@ public partial class MainMenuUi : Control
 		_creditsModal.Closed += OnModalClosed;
 		_helloModal.Closed += OnModalClosed;
 		_playModeModal.Closed += OnModalClosed;
-		_infiniteModeNodal.Closed += OnModalClosed;
+		_infiniteModeModal.Closed += OnModalClosed;
 		_highScoresModal.Closed += OnModalClosed;
 		_playButton.Pressed += OnPlayClicked;
 		_rulesButton.Pressed += OnRulesClicked;
@@ -234,6 +251,11 @@ public partial class MainMenuUi : Control
 			return;
 		}
 
+		if (modal == _playModeModal || modal == _infiniteModeModal)
+		{
+			_isDifficultySelectionActive = false;
+		}
+
 		_activeModal = null;
 
 		SetControlsFocusEnabled(_mainMenuControls, true);
@@ -256,6 +278,7 @@ public partial class MainMenuUi : Control
 
 	private void OnPlayClicked()
   {
+		_isDifficultySelectionActive = true;
 		OpenModal(_playModeModal);
   }
 
@@ -331,7 +354,8 @@ public partial class MainMenuUi : Control
 
 	private void OnInfiniteModeClicked()
 	{
-		OpenModal(_infiniteModeNodal);
+		_isDifficultySelectionActive = true;
+		OpenModal(_infiniteModeModal);
 	}
 
 	private void OnChildsPlayModeClicked()
@@ -424,7 +448,7 @@ public partial class MainMenuUi : Control
 		_creditsModal.Visible = false;
 		_helloModal.Visible = false;
 		_playModeModal.Visible = false;
-		_infiniteModeNodal.Visible = false;
+		_infiniteModeModal.Visible = false;
 		_highScoresModal.Visible = false;
 	}
 
@@ -671,6 +695,40 @@ public partial class MainMenuUi : Control
 	private void HandleFocusControl()
 	{
 		_playButton.CallDeferred(MethodName.GrabFocus);
+	}
+
+	private void HandleGameDifficultyDescription(Control control)
+	{
+		GD.Print("Focus Control: " + control);
+		if (control == _childsPlayModeButton)
+		{
+			_normalGameplayDescription.Text = Constants.DifficultyDescription.ChildsPlay;
+		}
+		else if (control == _normalModeButton)
+		{
+			_normalGameplayDescription.Text = Constants.DifficultyDescription.Normal;
+		}
+		else if (control == _stellarModeButton)
+		{
+			_normalGameplayDescription.Text = Constants.DifficultyDescription.Stellar;
+		}
+		else if (control == _infiniteChildsPlayModeButton)
+		{
+			_infiniteGameplayDescription.Text = Constants.DifficultyDescription.ChildsPlayInfinite;
+		}
+		else if (control == _infiniteNormalModeButton)
+		{
+			_infiniteGameplayDescription.Text = Constants.DifficultyDescription.NormalInfinite;
+		}
+		else if (control == _infiniteStellarModeButton)
+		{
+			_infiniteGameplayDescription.Text = Constants.DifficultyDescription.StellarInfinite;
+		}
+		else
+		{
+			_normalGameplayDescription.Text = Constants.DifficultyDescription.Default;
+			_infiniteGameplayDescription.Text = Constants.DifficultyDescription.Default;
+		}
 	}
 
 	private bool IsAnyControlFocused()

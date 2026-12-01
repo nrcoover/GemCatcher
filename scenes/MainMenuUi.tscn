@@ -22,7 +22,7 @@ font_size = 22
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(1.25, 1.25)
 
-[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_highScoresButton", "_resetChildsPlayHighScoreButton", "_restoreChildsPlayHighScoreButton", "_resetNormalHighScoreButton", "_restoreNormalHighScoreButton", "_resetStellarHighScoreButton", "_restoreStellarHighScoreButton", "_resetAllHighScoresButton", "_restoreAllHighScoresButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeNodal", "_highScoresModal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_childsPlayHighScoreLabel", "_childsPlayStagesWonLabel", "_normalHighScoreLabel", "_normalStagesWonLabel", "_stellarHighScoreLabel", "_stellarStagesWonLabel", "_keysLabel", "_titleTimer", "_titleContainer", "_highScoreContainer", "_thankYouAudio")]
+[node name="MainMenuUi" type="Control" node_paths=PackedStringArray("_mainMenuControls", "_playButton", "_infiniteModeButton", "_rulesButton", "_movesButton", "_quitButton", "_creditsButton", "_highScoresButton", "_resetChildsPlayHighScoreButton", "_restoreChildsPlayHighScoreButton", "_resetNormalHighScoreButton", "_restoreNormalHighScoreButton", "_resetStellarHighScoreButton", "_restoreStellarHighScoreButton", "_resetAllHighScoresButton", "_restoreAllHighScoresButton", "_helloButton", "_thankYouButton", "_childsPlayModeButton", "_normalModeButton", "_stellarModeButton", "_infiniteChildsPlayModeButton", "_infiniteNormalModeButton", "_infiniteStellarModeButton", "_modalControls", "_movesModal", "_rulesModal", "_creditsModal", "_helloModal", "_playModeModal", "_infiniteModeModal", "_highScoresModal", "_titleLayer1", "_titleLayer2", "_titleLayer3", "_titleLayer4", "_titleLayer5", "_titleLayer6", "_childsPlayHighScoreLabel", "_childsPlayStagesWonLabel", "_normalHighScoreLabel", "_normalStagesWonLabel", "_stellarHighScoreLabel", "_stellarStagesWonLabel", "_keysLabel", "_normalGameplayDescription", "_infiniteGameplayDescription", "_titleTimer", "_titleContainer", "_highScoreContainer", "_thankYouAudio")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,7 +62,7 @@ _rulesModal = NodePath("Modals/RulesModal")
 _creditsModal = NodePath("Modals/CreditsModal")
 _helloModal = NodePath("Modals/HelloModal")
 _playModeModal = NodePath("Modals/PlayModeModal")
-_infiniteModeNodal = NodePath("Modals/InfiniteModeModal")
+_infiniteModeModal = NodePath("Modals/InfiniteModeModal")
 _highScoresModal = NodePath("Modals/HighScoresModal")
 _titleLayer1 = NodePath("MarginContainer/TitleContainer/TitleAlpha")
 _titleLayer2 = NodePath("MarginContainer/TitleContainer/TitleAlpha2")
@@ -77,6 +77,8 @@ _normalStagesWonLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/Margi
 _stellarHighScoreLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer/StellarHighScoreLabel")
 _stellarStagesWonLabel = NodePath("Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/StellarHighScores/HBoxLabels/VBoxContainer/StellarStagesWonLabel")
 _keysLabel = NodePath("Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions/VBoxContainer2/Keys")
+_normalGameplayDescription = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions2/PlayInstructions")
+_infiniteGameplayDescription = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions2/InfinitePlayInstructions")
 _titleTimer = NodePath("TitleTimer")
 _titleContainer = NodePath("MarginContainer/TitleContainer")
 _highScoreContainer = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxScore")
@@ -365,7 +367,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="PlayModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
-visible = false
 layout_mode = 1
 
 [node name="Title" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
@@ -424,12 +425,31 @@ texture_disabled = ExtResource("4_56fvm")
 [node name="ButtonLabel" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton" index="0"]
 text = "Stellar"
 
+[node name="HBoxInstructions" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
+visible = false
+
 [node name="Instructions" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
 text = "Please hover over a button
 to learn about it's mode."
 horizontal_alignment = 1
 
+[node name="HBoxInstructions2" type="HBoxContainer" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="3"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="PlayInstructions" type="Label" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions2"]
+custom_minimum_size = Vector2(700, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Please hover over a button
+to learn about it's mode."
+label_settings = ExtResource("5_7v7mi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="CloseButton" parent="Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
+focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/NormalModeButton")
+focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/StellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="InfiniteModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
@@ -492,12 +512,31 @@ texture_disabled = ExtResource("4_56fvm")
 [node name="ButtonLabel" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton" index="0"]
 text = "Stellar"
 
+[node name="HBoxInstructions" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
+visible = false
+
 [node name="Instructions" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
 text = "Please hover over a button
 to learn about it's mode."
 horizontal_alignment = 1
 
+[node name="HBoxInstructions2" type="HBoxContainer" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="3"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="InfinitePlayInstructions" type="Label" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions2"]
+custom_minimum_size = Vector2(700, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Please hover over a button
+to learn about it's mode."
+label_settings = ExtResource("5_7v7mi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="CloseButton" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="0"]
+focus_neighbor_top = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteNormalModeButton")
+focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxButtons/InfiniteStellarModeButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="RulesModal" parent="Modals" instance=ExtResource("4_h6icy")]

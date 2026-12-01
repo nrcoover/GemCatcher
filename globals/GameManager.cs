@@ -6,8 +6,9 @@ using Godot;
 // TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
-// TODO: Dynamically adjust play modal description
+// TODO: Fix Mouse Flutter on Dynamic gameplay description
 // TODO: Cast black hole as grouped name for object that needs to be stopped.
+// TODO: Within modals, allow close button to cycle through to top button with "next"
 
 public partial class GameManager : Node
 {

@@ -113,4 +113,15 @@ public static partial class Constants
     public static readonly string ControllerBoostLeft = "controller-boost-left";
     public static readonly string ControllerBoostRight = "controller-boost-right";
   }
+
+  public static class DifficultyDescription
+  {
+    public static readonly string Default = "Please hover over a button\nto learn about it's mode.";
+    public static readonly string ChildsPlay = "Survive 8 stages of falling gems from a single gem spawner.\nGems will fall more frequently over time.";
+    public static readonly string Normal = "Survive 10 stages of falling gems from ever-increasing gem spawners.\nGems will fall more frequently over time.";
+    public static readonly string Stellar = "Survive 12 stages of falling gems from ever-increasing gem spawners.\nGems will fall more frequently over time.";
+    public static readonly string ChildsPlayInfinite = "Survive infinite stages of falling gems from a single gem spawner.\nGems will fall more frequently over time.";
+    public static readonly string NormalInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners.\nGems will fall more frequently over time.";
+    public static readonly string StellarInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners.\nGems will fall more frequently over time.";
+  }
 }
