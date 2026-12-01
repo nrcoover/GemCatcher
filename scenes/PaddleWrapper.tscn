@@ -33,7 +33,7 @@ color_ramp = SubResource("Gradient_nat4r")
 _eventHorizon = NodePath("../BlackHole/EventHorizon")
 _blackHole = NodePath("../BlackHole")
 
-[node name="BlackHole" parent="." instance=ExtResource("2_od3ld")]
+[node name="BlackHole" parent="." groups=["Moveable Objects"] instance=ExtResource("2_od3ld")]
 
 [node name="EventHorizon" parent="BlackHole" index="0"]
 debug_color = Color(0, 0.6, 0.7, 0.42)

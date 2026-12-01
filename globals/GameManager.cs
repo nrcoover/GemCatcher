@@ -2,13 +2,10 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
-// TODO: Fix spacing issue on Play Modal and Infinite Play Modal;
 // TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
-// TODO: Fix Mouse Flutter on Dynamic gameplay description
-// TODO: Cast black hole as grouped name for object that needs to be stopped.
-// TODO: Within modals, allow close button to cycle through to top button with "next"
+// TODO: Investigate Button Flash bug: buttons continue to flash after their respective modal has been closed.
 
 public partial class GameManager : Node
 {
