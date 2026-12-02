@@ -87,14 +87,7 @@ public partial class MainMenuUi : Control
 
 		_isFirstAnimationRun = true;
 
-		if (SaveDataManager.Instance.IsInfiniteModeUnlocked)
-		{
-			ShowInfiniteModeButton();
-		}
-		else
-		{
-			HideInfiniteModeButton();
-		}
+		
 
 		HandleHighScoreDisplays();
 		InitializeTitleColors();
@@ -102,6 +95,7 @@ public partial class MainMenuUi : Control
 		SetThankYouButtonVisibility();
 		SetHelloButtonVisibility();
 		ResetThankYouButton();
+		HandleInfiniteModeButtonsDisplays();
 	}
 
 	public override void _Process(double delta)
@@ -213,7 +207,7 @@ public partial class MainMenuUi : Control
   private void OnSaveDataReset()
   {
     HandleHighScoreDisplays();
-		HandleInfiniteModeButtonDisplay();
+		HandleInfiniteModeButtonsDisplays();
 		SetThankYouButtonVisibility();
   }
 
@@ -535,14 +529,46 @@ public partial class MainMenuUi : Control
 		return score / GameManager.STAGE_ADVANCEMENT_INCREMENTOR;
 	}
 
-	private void HandleInfiniteModeButtonDisplay()
+	private void HandleInfiniteModeButtonsDisplays()
 	{
-		if(SaveDataManager.Instance.IsInfiniteModeUnlocked)
+		if (SaveDataManager.Instance.IsInfiniteModeUnlocked)
 		{
-			return;
+			ShowInfiniteModeButton();
+		}
+		else
+		{
+			HideInfiniteModeButton();
 		}
 
-		HideInfiniteModeButton();
+		HandleInfiniteModeModalButtonsVisibility();
+	}
+	
+	private void HandleInfiniteModeModalButtonsVisibility()
+	{
+		if (SaveDataManager.Instance.HasWonStellarPlay)
+		{
+			_infiniteChildsPlayModeButton.EnableButton();
+			_infiniteNormalModeButton.EnableButton();
+			_infiniteStellarModeButton.EnableButton();
+		}
+		else if (SaveDataManager.Instance.HasWonNormalPlay)
+		{
+			_infiniteChildsPlayModeButton.EnableButton();
+			_infiniteNormalModeButton.EnableButton();
+			_infiniteStellarModeButton.DisableButton();
+		}
+		else if (SaveDataManager.Instance.HasWonChildsPlay)
+		{
+			_infiniteChildsPlayModeButton.EnableButton();
+			_infiniteNormalModeButton.DisableButton();
+			_infiniteStellarModeButton.DisableButton();
+		}
+		else
+		{
+			_infiniteChildsPlayModeButton.DisableButton();
+			_infiniteNormalModeButton.DisableButton();
+			_infiniteStellarModeButton.DisableButton();
+		}
 	}
 
 	private void HideInfiniteModeButton()

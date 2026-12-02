@@ -2,7 +2,6 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
-// TODO: Gray out infinite modes based on the highest difficulty mode completed;
 // TODO: Slightly decrease maximum paddle speed;
 // TODO: Reassess gem speed;
 
@@ -344,6 +343,21 @@ public partial class GameManager : Node
 	private void UnlockInfiniteMode()
 	{
 		SaveDataManager.Instance.IsInfiniteModeUnlocked = true;
+
+		switch (SelectedDifficultyMode)
+		{
+			case GameDifficulty.CHILDSPLAY:
+				SaveDataManager.Instance.MarkChildsPlayWon();
+				break;
+			
+			case GameDifficulty.NORMAL:
+				SaveDataManager.Instance.MarkNormalPlayWon();
+				break;
+
+			case GameDifficulty.STELLAR:
+				SaveDataManager.Instance.MarkStellarPlayWon();
+				break;
+		}
 	}
 
 #endregion

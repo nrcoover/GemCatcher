@@ -18,6 +18,9 @@ public partial class SaveDataManager : Node
 
 	private bool _isInfiniteModeUnlocked = false;
 	private bool _hasPlayedGame = false;
+	private bool _hasWonChildsPlay = false;
+	private bool _hasWonNormalPlay = false;
+	private bool _hasWonStellarPlay = false;
 
 	public int HighScoreChildsPlay
 	{
@@ -175,6 +178,51 @@ public partial class SaveDataManager : Node
 		}
 	}
 
+	public bool HasWonChildsPlay
+	{
+		get
+		{
+			return _hasWonChildsPlay;
+		}
+		set
+		{
+			{
+				_hasWonChildsPlay = value;
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public bool HasWonNormalPlay
+	{
+		get
+		{
+			return _hasWonNormalPlay;
+		}
+		set
+		{
+			{
+				_hasWonNormalPlay = value;
+				SaveDataToFile();
+			}
+		}
+	}
+
+	public bool HasWonStellarPlay
+	{
+		get
+		{
+			return _hasWonStellarPlay;
+		}
+		set
+		{
+			{
+				_hasWonStellarPlay = value;
+				SaveDataToFile();
+			}
+		}
+	}
+
 	public override void _Ready()
 	{
 		Instance = this;
@@ -210,7 +258,6 @@ public partial class SaveDataManager : Node
 		_isInfiniteModeUnlocked = false;
 
 		SaveDataToFile();
-
 		SignalManager.Instance.EmitSaveDataResetSignal();
 	}
 
@@ -254,7 +301,6 @@ public partial class SaveDataManager : Node
 		RestoreStellarHighScore(false);
 
 		SaveDataToFile();
-
 		SignalManager.Instance.EmitSaveDataResetSignal();
 	}
 
@@ -293,16 +339,32 @@ public partial class SaveDataManager : Node
 
 	public void MarkGameAsPlayed()
 	{
-		_hasPlayedGame = true;
+		HasPlayedGame = true;
+	}
 
-		SaveDataToFile();
+	public void MarkChildsPlayWon()
+	{
+		HasWonChildsPlay = true;
+	}
+
+	public void MarkNormalPlayWon()
+	{
+		HasWonNormalPlay = true;
+	}
+
+	public void MarkStellarPlayWon()
+	{
+		HasWonStellarPlay = true;
 	}
 
 	private void SaveDataToFile()
 	{
-		var hasPlayedGameResource = new HasPlayedGameResource
+		var hasPlayedGameResource = new GameActivityResource
 		{
-			HasPlayedGame = _hasPlayedGame
+			HasPlayedGame = _hasPlayedGame,
+			HasWonChildsPlay = _hasWonChildsPlay,
+			HasWonNormalPlay = _hasWonNormalPlay,
+			HasWonStellarPlay = _hasWonStellarPlay
 		};
 
 		var highScoresResource = new HighScoresResource
@@ -322,7 +384,7 @@ public partial class SaveDataManager : Node
 
 		var containerResource = new SaveGameContainerResource
 		{
-			HasPlayedGame = hasPlayedGameResource,
+			GameActivity = hasPlayedGameResource,
 			InfiniteMode = isInfiniteModeUnlockedResource,
 			HighScore = highScoresResource
 		};
@@ -344,13 +406,16 @@ public partial class SaveDataManager : Node
 			return;
 		}
 
-		var hasPlayedGameResource = saveData.HasPlayedGame;
+		var gameActivityResource = saveData.GameActivity;
 		var highScoreResource = saveData.HighScore;
 		var isInfiniteModeUnlockedResource = saveData.InfiniteMode;
 
-		if (hasPlayedGameResource != null)
+		if (gameActivityResource != null)
 		{
-			_hasPlayedGame = hasPlayedGameResource.HasPlayedGame;
+			_hasPlayedGame = gameActivityResource.HasPlayedGame;
+			_hasWonChildsPlay = gameActivityResource.HasWonChildsPlay;
+			_hasWonNormalPlay = gameActivityResource.HasWonNormalPlay;
+			_hasWonStellarPlay = gameActivityResource.HasWonStellarPlay;
 		}
 
 		if (highScoreResource != null)
