@@ -7,7 +7,7 @@ public partial class GemButton : TextureButton
 	[Export] public float _flashSpeed = 0.35f; 
 	[Export] public AudioStreamPlayer2D _sparkleSound;
     
-	private Tween _spinTween;
+	private Tween _flashTween;
 	private Color _originalColor;
 
 	public override void _Ready()
@@ -21,11 +21,6 @@ public partial class GemButton : TextureButton
 		_originalColor = SelfModulate;
 	}
 
-	public void KillSpinTwin()
-	{
-		_spinTween?.Kill();
-	}
-
 	protected virtual void SubscribeToSignals()
 	{
 		MouseEntered += OnMouseEntered;
@@ -34,9 +29,23 @@ public partial class GemButton : TextureButton
 		FocusExited += OnFocusExited;
 	}
 
-	private void SetPivotPoint()
+	public void DisableButton()
 	{
-		PivotOffset = Size/2;
+		KillFlashTween();
+
+		Disabled = true;
+
+		SelfModulate = new Color(
+			Helper.GetColorFromHexCode(Constants.CustomColors.DisabledGray)
+		);
+	}
+
+	public void EnableButton()
+	{
+		KillFlashTween();
+
+		Disabled = false;
+		SelfModulate = new Color(_originalColor);
 	}
 
 	private void OnMouseEntered()
@@ -52,6 +61,7 @@ public partial class GemButton : TextureButton
 	private void OnFocusEntered()
 	{
 		SetParticleEmission(true);
+		KillFlashTween();
 
 		if (Disabled)
 		{
@@ -61,37 +71,36 @@ public partial class GemButton : TextureButton
 
 			return;
 		}
-		else
-		{
-			SelfModulate = _originalColor;
-		}
+		
+		SelfModulate = _originalColor;
 
 		PlaySparkleSound();
 
-		_spinTween = CreateTween();
+		_flashTween = CreateTween();
+		
 		Color flashColor = _originalColor.Lightened(0.65f);
 		
-		_spinTween.TweenProperty(
+		_flashTween.TweenProperty(
 			this,
 			PropertyName.SelfModulate.ToString(),
 			flashColor,
 			_flashSpeed
 		);
 
-		_spinTween.TweenProperty(
+		_flashTween.TweenProperty(
 			this,
 			PropertyName.SelfModulate.ToString(),
 			_originalColor,
 			_flashSpeed
 		);
 							
-		_spinTween.SetLoops(0); 
+		_flashTween.SetLoops(0); 
 	}
 
   private void OnFocusExited()
 	{
 		SetParticleEmission(false);
-		KillSpinTwin();
+		KillFlashTween();
 
 		if (Disabled)
 		{
@@ -102,13 +111,28 @@ public partial class GemButton : TextureButton
 			return;
 		}
 		
-		Tween resetTween = CreateTween();
-		resetTween.TweenProperty(
+		_flashTween = CreateTween();
+
+		_flashTween.TweenProperty(
 			this,
 			PropertyName.SelfModulate.ToString(),
 			_originalColor,
 			_flashSpeed
 		);
+	}
+	
+	private void SetPivotPoint()
+	{
+		PivotOffset = Size/2;
+	}
+	
+	private void KillFlashTween()
+	{
+		if (_flashTween != null && _flashTween.IsValid())
+		{
+			_flashTween.Kill();
+			_flashTween = null;
+		}
 	}
 
   private void SetParticleEmission(bool isVisible)

@@ -2,6 +2,9 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
+// TODO: Slightly decrease maximum paddle speed;
+// TODO: Reassess gem speed;
+
 public partial class GameManager : Node
 {
 	public static GameManager Instance {get; private set;}
@@ -11,16 +14,22 @@ public partial class GameManager : Node
 
 	const int DEFAULT_SCORE = 0;
 
-	const float DEFAULT_DIFFICULTY_LEVEL = 1;
-	const float DIFFICULTY_MULTIPLIER = 1.01f;
+	const float DEFAULT_DIFFICULTY_LEVEL = 1f;
+	const float DIFFICULTY_MULTIPLIER_CHILDSPLAY = 1f;
+	const float DIFFICULTY_MULTIPLIER_NORMAL = 1.005f;
+	const float DIFFICULTY_MULTIPLIER_STELLAR = 1.01f;
 	const float MAXIMUM_DIFFICULTY = 2.75f; // Clamp at 2.5 or 2.75 difficulty
 
 	const int DEFAULT_GAME_MODE = (int)GameMode.NORMAL;
 	const int DEFAULT_GAME_STATE = (int)GameState.PLAYING;
 	
 	const int STARTING_STAGE = 1;
-	public const int VICTORY_STAGE = 12;
+	const int DEFAULT_VICTORY_STAGE = 10;
+	const int CHILDSPLAY_VICTORY_STAGE = 8;
+	const int NORMAL_VICTORY_STAGE = DEFAULT_VICTORY_STAGE;
+	const int STELLAR_VICTORY_STAGE = 12;
 	public const int STAGE_ADVANCEMENT_INCREMENTOR = 25;
+
 
 	public enum GameState
 	{
@@ -33,6 +42,37 @@ public partial class GameManager : Node
 	{
 		NORMAL = 0,
 		INFINITE = 1
+	}
+
+	public enum GameDifficulty
+	{
+		CHILDSPLAY = 0,
+		NORMAL = 1,
+		STELLAR = 2,
+	}
+
+	public GameDifficulty SelectedDifficultyMode
+	{
+		get
+		{
+			return _selectedDifficultyMode;
+		}
+		private set
+		{
+			_selectedDifficultyMode = value;
+		}
+	}
+
+	public int CurrentVictoryStage
+	{
+		get
+		{
+			return _currentVictoryStage;
+		}
+		private set
+		{
+			_currentVictoryStage = value;
+		}
 	}
 
 	public float DifficultyLevel
@@ -106,6 +146,7 @@ public partial class GameManager : Node
 		}
 	}
 
+	private GameDifficulty _selectedDifficultyMode = GameDifficulty.NORMAL;
 	private float _difficultyLevel = DEFAULT_DIFFICULTY_LEVEL;
 	private int _highScore = DEFAULT_SCORE;
 	private int _maxHealth = MAX_HEALTH;
@@ -115,11 +156,15 @@ public partial class GameManager : Node
 	private int _currentStage = STARTING_STAGE;
 	private int _currentGameMode = DEFAULT_GAME_MODE;
 	private int _currentGameState = DEFAULT_GAME_STATE;
+	private float _difficultyModeMultiplier = DIFFICULTY_MULTIPLIER_NORMAL;
+	private int _currentVictoryStage = DEFAULT_VICTORY_STAGE;
 
 	public override void _Ready()
 	{
 		Instance ??= this;
     SubscribeToSignals();
+
+		SetDifficultyValues();
 	}
 
 	public override void _Process(double _delta)
@@ -142,6 +187,7 @@ public partial class GameManager : Node
 		SignalManager.Instance.ResetGame += OnResetGame;
 		SignalManager.Instance.GameVictory += OnGameVictory;
 		SignalManager.Instance.AdvanceStage += OnAdvanceStage;
+		SignalManager.Instance.SetGameDifficulty += OnSetGameDifficulty;
 	}
 
   private void UnsubscribeFromSignals()
@@ -152,6 +198,7 @@ public partial class GameManager : Node
 		SignalManager.Instance.ResetGame -= OnResetGame;
 		SignalManager.Instance.GameVictory -= OnGameVictory;
 		SignalManager.Instance.AdvanceStage -= OnAdvanceStage;
+		SignalManager.Instance.SetGameDifficulty -= OnSetGameDifficulty;
 	}
 
   public void OnGameOver()
@@ -190,6 +237,11 @@ public partial class GameManager : Node
 		}
 	}
 
+	private void OnSetGameDifficulty(int gameDifficultyInt)
+	{
+		SelectedDifficultyMode = (GameDifficulty)gameDifficultyInt;
+	}
+
 #endregion
 
 
@@ -204,6 +256,16 @@ public partial class GameManager : Node
 	public void SetGameModeInfinite()
 	{
 		CurrentGameMode = (int)GameMode.INFINITE;
+	}
+
+	public void SetGameDifficultyMode(GameDifficulty difficulty)
+	{
+		SelectedDifficultyMode = difficulty;
+	}
+
+	public void SetCurrentVictoryStage(int stageNumber)
+	{
+		CurrentVictoryStage = stageNumber;
 	}
 
 	public void SetGameStatePlaying()
@@ -233,6 +295,30 @@ public partial class GameManager : Node
 		SetGameStatePlaying();
 	}
 
+	private void SetDifficultyValues()
+	{
+		if (SelectedDifficultyMode == GameDifficulty.CHILDSPLAY)
+		{
+			DifficultyLevel = DIFFICULTY_MULTIPLIER_CHILDSPLAY;
+			SetCurrentVictoryStage(CHILDSPLAY_VICTORY_STAGE);
+		}
+		else if (SelectedDifficultyMode == GameDifficulty.NORMAL)
+		{
+			DifficultyLevel = DIFFICULTY_MULTIPLIER_NORMAL;
+			SetCurrentVictoryStage(NORMAL_VICTORY_STAGE);
+		}
+		else if (SelectedDifficultyMode == GameDifficulty.STELLAR)
+		{
+			DifficultyLevel = DIFFICULTY_MULTIPLIER_STELLAR;
+			SetCurrentVictoryStage(STELLAR_VICTORY_STAGE);
+		}
+		else
+		{
+			DifficultyLevel = DIFFICULTY_MULTIPLIER_NORMAL;
+			SetCurrentVictoryStage(NORMAL_VICTORY_STAGE);
+		}
+	}
+
 	private void CheckForGameOver()
   {
 		if (CurrentGameState == (int)GameState.DEAD)
@@ -248,7 +334,7 @@ public partial class GameManager : Node
 
 	private void CheckForGameVictory()
 	{
-		if ((CurrentGameMode == (int)GameMode.NORMAL) && (CurrentStage > VICTORY_STAGE))
+		if ((CurrentGameMode == (int)GameMode.NORMAL) && (CurrentStage > CurrentVictoryStage))
 		{
 			SetGameStateVictory();
 		}
@@ -257,6 +343,21 @@ public partial class GameManager : Node
 	private void UnlockInfiniteMode()
 	{
 		SaveDataManager.Instance.IsInfiniteModeUnlocked = true;
+
+		switch (SelectedDifficultyMode)
+		{
+			case GameDifficulty.CHILDSPLAY:
+				SaveDataManager.Instance.MarkChildsPlayWon();
+				break;
+			
+			case GameDifficulty.NORMAL:
+				SaveDataManager.Instance.MarkNormalPlayWon();
+				break;
+
+			case GameDifficulty.STELLAR:
+				SaveDataManager.Instance.MarkStellarPlayWon();
+				break;
+		}
 	}
 
 #endregion
@@ -367,7 +468,7 @@ public partial class GameManager : Node
 		}
 		
 		DifficultyLevel = (float)Mathf.Clamp(
-			DifficultyLevel * DIFFICULTY_MULTIPLIER
+			DifficultyLevel * _difficultyModeMultiplier
 			, DEFAULT_DIFFICULTY_LEVEL
 			, MAXIMUM_DIFFICULTY
 		);
@@ -388,7 +489,7 @@ public partial class GameManager : Node
 		{
 			IncrementStage();
 
-			if (!(CurrentGameMode == (int)GameMode.INFINITE) && CurrentStage > VICTORY_STAGE)
+			if (!(CurrentGameMode == (int)GameMode.INFINITE) && CurrentStage > CurrentVictoryStage)
 			{
 				SetGameStateVictory();
 

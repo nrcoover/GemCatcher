@@ -164,7 +164,7 @@ public partial class Game : Node2D
 
 		_isVictorious = true;
 
-		SaveDataManager.Instance.HighScore = GameManager.Instance.CurrentScore;
+		SaveDataManager.Instance.SaveDataForSelectedDifficulty();
 
 		// Play winning celebration sound
 		_music.Stop();
@@ -429,7 +429,7 @@ public partial class Game : Node2D
 			return;
     }
 
-		if (GameManager.Instance.CurrentStage == GameManager.VICTORY_STAGE 
+		if (GameManager.Instance.CurrentStage == GameManager.Instance.CurrentVictoryStage 
 				&& !(GameManager.Instance.CurrentGameMode == (int)GameManager.GameMode.INFINITE))
 		{
 			_audioFinalStageAdvancement.Play();
@@ -451,7 +451,7 @@ public partial class Game : Node2D
 
 	private async Task HandleDeathSequenceAsync()
 	{
-		SaveDataManager.Instance.HighScore = GameManager.Instance.CurrentScore;
+		SaveDataManager.Instance.SaveDataForSelectedDifficulty();
 
 		SignalManager.Instance.EmitShowGameOverScreen();
 
@@ -500,6 +500,11 @@ public partial class Game : Node2D
 
 	private void InstantiateAdditionalGemSpawner()
 	{
+		if (GameManager.Instance.SelectedDifficultyMode == GameManager.GameDifficulty.CHILDSPLAY)
+		{
+			return;
+		}
+
 		var additionalSpawnerTimeMultiplier = 7.0f;
 		var spawner = (GemSpawner)_gemSpawner.Instantiate();
 
