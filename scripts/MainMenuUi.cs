@@ -87,8 +87,6 @@ public partial class MainMenuUi : Control
 
 		_isFirstAnimationRun = true;
 
-		
-
 		HandleHighScoreDisplays();
 		InitializeTitleColors();
 		HandleLabelTweeningAsync();

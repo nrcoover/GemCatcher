@@ -7,6 +7,8 @@ public partial class MenuModal : Control
 {
 	[Export] TextureButton _closeButton;
 
+	[Export] private bool _isPauseMenu = false;
+
 	private readonly List<Control> _focusableControls = new();
 
 	public event Action<MenuModal> Closed;
@@ -47,6 +49,11 @@ public partial class MenuModal : Control
 
 		if (@event.IsActionPressed("ui_cancel"))
 		{
+			if (_isPauseMenu)
+			{
+				return;
+			}
+
 			Close();
 			GetViewport().SetInputAsHandled();
 		}
@@ -90,7 +97,7 @@ public partial class MenuModal : Control
 		}
 
 		// Fallback if the modal has no other focusable controls.
-		if (CanReceiveFocus(_closeButton))
+		if (CanReceiveFocus(_closeButton) && _closeButton.Visible)
 		{
 			_closeButton.CallDeferred(Control.MethodName.GrabFocus);
 		}

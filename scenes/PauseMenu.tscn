@@ -30,6 +30,7 @@ color = Color(0, 0, 0, 0.72400004)
 
 [node name="MenuModal" parent="." instance=ExtResource("1_jvnd5")]
 layout_mode = 1
+_isPauseMenu = true
 
 [node name="MarginOuter" parent="MenuModal" index="0"]
 theme_override_constants/margin_left = 250
