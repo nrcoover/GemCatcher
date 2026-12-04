@@ -907,7 +907,7 @@ public partial class MainMenuUi : Control
 		var gamepadMoves =
 			"Left Stick (LS), Right Stick (RS)"
 			+ "\n"
-			+ "\nLB, RB"
+			+ "\nLeft Trigger (LT), Right Trigger (RT)"
 			+ "\n"
 			+ "\nMenu (Start) Button"
 			+ "\n"

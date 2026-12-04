@@ -21,9 +21,6 @@ _isOnMainMenu = true
 
 [node name="MainMenuUi" parent="CanvasLayer" instance=ExtResource("4_ow34m")]
 
-[node name="CreditsModal" parent="CanvasLayer/MainMenuUi/Modals" index="4"]
-visible = true
-
 [node name="Panel" parent="CanvasLayer/MainMenuUi/Modals/CreditsModal/MarginOuter" index="0"]
 custom_minimum_size = Vector2(900, 500)
 
