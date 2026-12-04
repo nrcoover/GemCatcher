@@ -62,11 +62,6 @@ public partial class Game : Node2D
 
   public override void _UnhandledInput(InputEvent @event)
 	{
-		if (@event.IsActionPressed("exit"))
-		{
-			HandleEscape();
-		}
-
 		if (@event.IsActionPressed("test") && CustomDebug.IsDebugging)
 		{
 			// GameManager.Instance.SetGameStateVictory();
@@ -112,6 +107,7 @@ public partial class Game : Node2D
 		SignalManager.Instance.AdvanceStage += OnAdvanceStageAsync;
 		SignalManager.Instance.GameVictory += OnGameVictory;
 		SignalManager.Instance.PlayerSummonedExplosion += OnPlayerSummonedExplosion;
+		SignalManager.Instance.ExitGame += OnExitGame;
 	}
 
   private void UnsubscribeFromSignals() {
@@ -125,6 +121,7 @@ public partial class Game : Node2D
 		SignalManager.Instance.AdvanceStage -= OnAdvanceStageAsync;
 		SignalManager.Instance.GameVictory -= OnGameVictory;
 		SignalManager.Instance.PlayerSummonedExplosion -= OnPlayerSummonedExplosion;
+		SignalManager.Instance.ExitGame -= OnExitGame;
 	}
 
   private async void OnInitiateDeathSequenceAsync()
@@ -271,13 +268,18 @@ public partial class Game : Node2D
 		_audioExplosion.Play();
 	}
 
+	private void OnExitGame()
+	{
+		HandleGameExit();
+	}
+
 #endregion
 
 
 
 #region Input
 
-  private void HandleEscape()
+  private void HandleGameExit()
 	{
 		UIInputManager.Instance.SetInputContext(
         UIInputManager.InputContext.Menu

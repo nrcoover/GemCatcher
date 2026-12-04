@@ -457,7 +457,6 @@ focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxNormalPlayButto
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="InfiniteModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
-visible = false
 layout_mode = 1
 
 [node name="Title" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]

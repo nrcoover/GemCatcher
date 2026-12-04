@@ -32,6 +32,7 @@ public partial class SignalManager : Node
 	[Signal] public delegate void BlackHoleActivatedEventHandler();
 	[Signal] public delegate void PlayerSummonedExplosionEventHandler();
 	[Signal] public delegate void SetGameDifficultyEventHandler(int gameDifficultyInt);
+	[Signal] public delegate void ExitGameEventHandler();
 
 	public override void _Ready()
 	{
@@ -171,5 +172,10 @@ public partial class SignalManager : Node
 	public void EmitSetGameDifficulty(int gameDifficultyInt)
 	{
 		EmitSignal(SignalName.SetGameDifficulty, gameDifficultyInt);
+	}
+
+	public void EmitExitGame()
+	{
+		EmitSignal(SignalName.ExitGame);
 	}
 }

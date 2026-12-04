@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3 uid="uid://81gws518038y"]
+
+[ext_resource type="Script" uid="uid://b1fycshvu3nis" path="res://scripts/PauseMenu.cs" id="1_5w6ei"]
+[ext_resource type="PackedScene" uid="uid://dvxadunjhuoll" path="res://scenes/MenuModal.tscn" id="1_jvnd5"]
+[ext_resource type="PackedScene" uid="uid://dqthwsums7jjw" path="res://scenes/GemButton.tscn" id="2_komsw"]
+[ext_resource type="Texture2D" uid="uid://c2a4m3pjt6egg" path="res://assets/images/sprites/base_diamond.png" id="3_5w6ei"]
+
+[node name="PauseMenu" type="Control" node_paths=PackedStringArray("_pauseMenu", "_continueButton", "_restartButton", "_exitButton")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5w6ei")
+_pauseMenu = NodePath("MenuModal")
+_continueButton = NodePath("MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ContinueButton")
+_restartButton = NodePath("MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/RestartButton")
+_exitButton = NodePath("MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ExitButton")
+
+[node name="ScreenDarkeningShade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.72400004)
+
+[node name="MenuModal" parent="." instance=ExtResource("1_jvnd5")]
+layout_mode = 1
+
+[node name="MarginOuter" parent="MenuModal" index="0"]
+theme_override_constants/margin_left = 250
+theme_override_constants/margin_top = 175
+theme_override_constants/margin_right = 250
+theme_override_constants/margin_bottom = 175
+
+[node name="Title" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
+text = "Game Paused"
+
+[node name="HBoxInfinitePlayButtons" type="HBoxContainer" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="1"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 10
+theme_override_constants/separation = 24
+
+[node name="ContinueButton" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons" instance=ExtResource("2_komsw")]
+layout_mode = 2
+focus_neighbor_left = NodePath("../ExitButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../RestartButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../RestartButton")
+focus_previous = NodePath("../ExitButton")
+texture_disabled = ExtResource("3_5w6ei")
+
+[node name="ButtonLabel" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ContinueButton" index="0"]
+text = "Continue"
+
+[node name="RestartButton" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons" instance=ExtResource("2_komsw")]
+self_modulate = Color(0.53333336, 0.8, 1, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../ContinueButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../ExitButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../ExitButton")
+focus_previous = NodePath("../ContinueButton")
+texture_disabled = ExtResource("3_5w6ei")
+
+[node name="ButtonLabel" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/RestartButton" index="0"]
+text = "Restart"
+
+[node name="ExitButton" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons" instance=ExtResource("2_komsw")]
+self_modulate = Color(1, 1, 0.53333336, 1)
+layout_mode = 2
+focus_neighbor_left = NodePath("../RestartButton")
+focus_neighbor_top = NodePath(".")
+focus_neighbor_right = NodePath("../ContinueButton")
+focus_neighbor_bottom = NodePath(".")
+focus_next = NodePath("../ContinueButton")
+focus_previous = NodePath("../RestartButton")
+texture_disabled = ExtResource("3_5w6ei")
+
+[node name="ButtonLabel" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ExitButton" index="0"]
+text = "Exit"
+
+[node name="HBoxInstructions" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="2"]
+visible = false
+
+[node name="HBoxButtonWrapper" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="3"]
+size_flags_vertical = 6
+
+[node name="HBoxButton" parent="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper" index="0"]
+visible = false
+
+[editable path="MenuModal"]
+[editable path="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ContinueButton"]
+[editable path="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/RestartButton"]
+[editable path="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInfinitePlayButtons/ExitButton"]
+[editable path="MenuModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton/CloseButton"]
