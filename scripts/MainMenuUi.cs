@@ -909,7 +909,7 @@ public partial class MainMenuUi : Control
 			+ "\n"
 			+ "\nLB, RB"
 			+ "\n"
-			+ "\nMenu Button"
+			+ "\nMenu (Start) Button"
 			+ "\n"
 			+ "\nD-Pad or LS and RS";
 

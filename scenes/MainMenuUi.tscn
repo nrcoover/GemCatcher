@@ -720,12 +720,12 @@ theme_override_constants/separation = 16
 [node name="ChildsPlayResetButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(0.53333336, 1, 0.8, 1)
 layout_mode = 2
-focus_neighbor_left = NodePath(".")
+focus_neighbor_left = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../ChildsPlayRestoreButton")
 focus_neighbor_bottom = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
 focus_next = NodePath("../ChildsPlayRestoreButton")
-focus_previous = NodePath(".")
+focus_previous = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton" index="0"]
@@ -937,6 +937,7 @@ All"
 [node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="2"]
 focus_neighbor_left = NodePath("../RestoreAllButton")
 focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_neighbor_right = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
 focus_next = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
 focus_previous = NodePath("../RestoreAllButton")
 texture_disabled = ExtResource("4_56fvm")
