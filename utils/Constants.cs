@@ -1,5 +1,19 @@
 public static partial class Constants
 {
+  public static class UiInput
+  {
+    public static readonly string UiLeft = "ui_left";
+    public static readonly string UiRight = "ui_right";
+    public static readonly string UiUp = "ui_up";
+    public static readonly string UiDown = "ui_down";
+  }
+
+  public static class TargetAxisDirection
+  {
+    public static readonly float Left = -1.0f;
+    public static readonly float Right = 1.0f;
+  }
+
   public static class Animations
   {
     public static class BoostFuel

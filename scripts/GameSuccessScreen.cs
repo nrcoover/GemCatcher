@@ -77,7 +77,7 @@ public partial class GameSuccessScreen : Control
 
 		if (!IsAnyControlFocused() && CanReceiveFocus(_replayButton))
 		{
-			_replayButton.GrabFocus();
+			_replayButton.CallDeferred(Control.MethodName.GrabFocus);
 		}
 	}
 	
