@@ -900,14 +900,18 @@ public partial class MainMenuUi : Control
 			+ "\n"
 			+ "\nShift Key"
 			+ "\n"
-			+ "\nEscape Key";
+			+ "\nP Key"
+			+ "\n"
+			+ "\nMouse";
 
 		var gamepadMoves =
 			"Left Stick (LS), Right Stick (RS)"
 			+ "\n"
 			+ "\nLB, RB"
 			+ "\n"
-			+ "\nMenu Button";
+			+ "\nMenu Button"
+			+ "\n"
+			+ "\nD-Pad or LS and RS";
 
 		if (inputMode == UIInputManager.InputMode.MouseKeyboard)
 		{

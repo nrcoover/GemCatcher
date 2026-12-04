@@ -457,6 +457,7 @@ focus_previous = NodePath("../../../HBoxSocialButtonsWrapper/HBoxNormalPlayButto
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="InfiniteModeModal" parent="Modals" instance=ExtResource("4_h6icy")]
+visible = false
 layout_mode = 1
 
 [node name="Title" parent="Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxTitle" index="0"]
@@ -591,7 +592,9 @@ text = "Move Paddle
 
 Boost
 
-Exit To Main Menu"
+Pause Game
+
+Navigate Menu"
 label_settings = ExtResource("5_7v7mi")
 horizontal_alignment = 2
 
@@ -605,7 +608,8 @@ text = "|
 |
 
 |
-"
+
+|"
 label_settings = ExtResource("5_7v7mi")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="2"]
@@ -618,7 +622,9 @@ text = "W-A-S-D Keys / Left Stick (LS), Right Stick (RS)
 
 Shift Key / LB, RB
 
-Escape Key / Menu Button"
+Escape Key / Menu Button
+
+Mouse / D-Pad or LS and RS"
 label_settings = ExtResource("5_7v7mi")
 
 [node name="Instructions" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="3"]
