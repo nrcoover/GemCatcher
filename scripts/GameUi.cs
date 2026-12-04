@@ -311,6 +311,8 @@ public partial class GameUi : Control
 			$"Game State: {CustomDebug.GetGameStateString()}"
 			+ $"\nGame Mode: {CustomDebug.GetGameModeString()}"
 			+ $"\nCurrent Stage: {GameManager.Instance.CurrentStage}"
-			+ $"\nDifficulty Level: {GameManager.Instance.DifficultyLevel}";
+			+ $"\nDifficulty Level: {GameManager.Instance.DifficultyLevel}"
+			+ $"\nSelected Difficulty: {GameManager.Instance.SelectedDifficultyMode}"
+			+ $"\nVictory Stage: {GameManager.Instance.CurrentVictoryStage}";
 	}
 }

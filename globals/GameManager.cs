@@ -293,6 +293,7 @@ public partial class GameManager : Node
 		ResetScore();
 		DifficultyLevel = DEFAULT_DIFFICULTY_LEVEL;
 		SetGameStatePlaying();
+		SetDifficultyValues();
 	}
 
 	private void SetDifficultyValues()
