@@ -309,8 +309,6 @@ public partial class MainMenuUi : Control
 	
   private void OnResetChildsPlayHighScoreClicked()
   {
-		// TODO: Reconfigure how Infinite mode sets various properties as available
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetChildsPlayHighScore();
   }
 
@@ -321,7 +319,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetNormalHighScoreClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetNormalHighScore();
   }
 
@@ -332,7 +329,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetStellarHighScoreClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetStellarHighScore();
   }
 
@@ -343,7 +339,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetAllHighScoresClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetSaveData();
   }
 
