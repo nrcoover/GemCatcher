@@ -70,6 +70,11 @@ public partial class PauseMenu : Control
 
 		UpdateButtonMouseInteraction(isMouseKeyboard);
 
+		if (!IsVisibleInTree())
+		{
+			return;
+		}
+
 		if (isMouseKeyboard)
 		{
 			ClearAllFocus();
