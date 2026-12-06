@@ -13,7 +13,7 @@ scale = Vector2(0.5, 0.5)
 script = ExtResource("2_cfmnx")
 _medalSrpite = NodePath(".")
 _rotationSpeed = 0.25
-_colorHex = ""
+_colorHex = "FFFFFF"
 
 [node name="Particles" parent="." index="0"]
 visible = false
@@ -34,6 +34,9 @@ orbit_velocity_max = 0.08
 scale_amount_min = 0.0
 scale_amount_max = 4.5
 scale_amount_curve = SubResource("Curve_tx2gm")
+
+[node name="CollisionShape2D" parent="." index="3"]
+visible = false
 
 [node name="PlusWhite" parent="." index="5" instance=ExtResource("3_pgo5v")]
 scale = Vector2(0.45, 0.45)
