@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://cubv40p7fxyh5"]
+[gd_scene load_steps=13 format=3 uid="uid://cubv40p7fxyh5"]
 
 [ext_resource type="Script" uid="uid://roupoeg0m343" path="res://scripts/MainMenuUi.cs" id="1_it30p"]
 [ext_resource type="PackedScene" uid="uid://dqthwsums7jjw" path="res://scenes/GemButton.tscn" id="3_pqhkh"]
 [ext_resource type="Texture2D" uid="uid://c2a4m3pjt6egg" path="res://assets/images/sprites/base_diamond.png" id="4_56fvm"]
 [ext_resource type="PackedScene" uid="uid://dvxadunjhuoll" path="res://scenes/MenuModal.tscn" id="4_h6icy"]
+[ext_resource type="PackedScene" uid="uid://ch8enbghxfgwq" path="res://scenes/GemVictoryMedals.tscn" id="5_7tpxa"]
 [ext_resource type="LabelSettings" uid="uid://5mcorwbq3ffs" path="res://resources/fonts/play_white_24_font_normal.tres" id="5_7v7mi"]
 [ext_resource type="FontFile" uid="uid://bwj4w1pwpwh0k" path="res://assets/fonts/Play-Regular.ttf" id="5_gh1cy"]
 [ext_resource type="PackedScene" uid="uid://2sfkess71hko" path="res://scenes/MenuTitle.tscn" id="6_56fvm"]
@@ -85,6 +86,9 @@ _highScoreContainer = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxS
 _normalPlayModeButtonsContainer = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons")
 _infinitePlayModeButtonsContainer = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons")
 _thankYouAudio = NodePath("ThankYou")
+
+[node name="GemVictoryMedals" parent="." instance=ExtResource("5_7tpxa")]
+layout_mode = 1
 
 [node name="CenterMarker" type="Label" parent="."]
 visible = false

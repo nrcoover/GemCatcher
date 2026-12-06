@@ -1,0 +1,51 @@
+[gd_scene load_steps=3 format=3 uid="uid://ch8enbghxfgwq"]
+
+[ext_resource type="PackedScene" uid="uid://6g434vuq7h75" path="res://scenes/GemVictoryMedal.tscn" id="1_7yckh"]
+[ext_resource type="Script" uid="uid://b2me82y0llyfu" path="res://scripts/GemVictoryMedals.cs" id="1_ut50y"]
+
+[node name="GemVictoryMedals" type="Control" node_paths=PackedStringArray("_childsPlayMedal", "_normalPlayMedal", "_stellarPlayMedal")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ut50y")
+_childsPlayMedal = NodePath("MarginContainer/HBoxContainer/ChildPlayMedal/ChildsPlayVictoryMedal")
+_normalPlayMedal = NodePath("MarginContainer/HBoxContainer/NormalPlayMedal/NormalPlayVictoryMedal")
+_stellarPlayMedal = NodePath("MarginContainer/HBoxContainer/StellarPlayMedal/StellarPlayVictoryMedal")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_bottom = 42
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="ChildPlayMedal" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="ChildsPlayVictoryMedal" parent="MarginContainer/HBoxContainer/ChildPlayMedal" instance=ExtResource("1_7yckh")]
+_colorHex = "CC9966"
+
+[node name="NormalPlayMedal" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="NormalPlayVictoryMedal" parent="MarginContainer/HBoxContainer/NormalPlayMedal" instance=ExtResource("1_7yckh")]
+_colorHex = "CCCCCC"
+
+[node name="StellarPlayMedal" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="StellarPlayVictoryMedal" parent="MarginContainer/HBoxContainer/StellarPlayMedal" instance=ExtResource("1_7yckh")]
+_colorHex = "FFD700"

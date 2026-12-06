@@ -78,6 +78,11 @@ public static partial class Constants
     public static readonly string LavenderPastelle = "DDAAFF";
     public static readonly string CoralPastelle = "FF99BB";
 
+    // Metallic Pastelle Colors
+    public static readonly string BronzePastelle = "CC9966";
+    public static readonly string SilverPastelle = "CCCCCC";
+    public static readonly string GoldPastelle = "FFD700";
+
     // Bright Colors
     public static readonly string RedBright = "FF0000";
     public static readonly string OrangeBright = "FF8000";
