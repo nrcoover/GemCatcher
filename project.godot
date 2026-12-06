@@ -12,7 +12,7 @@ config_version=5
 
 config/name="GemCadet"
 config/description="A simple arcade-style gem-catching game developed by Nicklefritz using Godot 4.5.2 with C#."
-config/version="1.0.0-beta.1"
+config/version="1.1.0-beta"
 run/main_scene="uid://cr3xrjvpb4sfi"
 config/features=PackedStringArray("4.5", "C#", "Mobile")
 config/icon="uid://d1oy1mgl4kmo6"
