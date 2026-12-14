@@ -57,16 +57,13 @@ public partial class Game : Node2D
 		GameManager.Instance.ResetGame();
 		InitializeVariables();
 
+		ReturnJoyStickControlsToNavigation();
+
 		await PlayGameStartSequenceAsync();
 	}
 
   public override void _UnhandledInput(InputEvent @event)
 	{
-		if (@event.IsActionPressed("exit"))
-		{
-			HandleEscape();
-		}
-
 		if (@event.IsActionPressed("test") && CustomDebug.IsDebugging)
 		{
 			// GameManager.Instance.SetGameStateVictory();
@@ -89,6 +86,7 @@ public partial class Game : Node2D
 	{
 		UnsubscribeFromSignals();
 		GameManager.Instance.ResetGame();
+		ReturnJoyStickControlsToNavigation();
 	}
 
   private void InitializeVariables()
@@ -112,6 +110,7 @@ public partial class Game : Node2D
 		SignalManager.Instance.AdvanceStage += OnAdvanceStageAsync;
 		SignalManager.Instance.GameVictory += OnGameVictory;
 		SignalManager.Instance.PlayerSummonedExplosion += OnPlayerSummonedExplosion;
+		SignalManager.Instance.ExitGame += OnExitGame;
 	}
 
   private void UnsubscribeFromSignals() {
@@ -125,6 +124,7 @@ public partial class Game : Node2D
 		SignalManager.Instance.AdvanceStage -= OnAdvanceStageAsync;
 		SignalManager.Instance.GameVictory -= OnGameVictory;
 		SignalManager.Instance.PlayerSummonedExplosion -= OnPlayerSummonedExplosion;
+		SignalManager.Instance.ExitGame -= OnExitGame;
 	}
 
   private async void OnInitiateDeathSequenceAsync()
@@ -264,11 +264,17 @@ public partial class Game : Node2D
 	private void OnGameVictory()
 	{
 		InitiateVictorySequenceAsync();
+		ManageVictoryScreenInputActivation();
 	}
 
 	private void OnPlayerSummonedExplosion()
 	{
 		_audioExplosion.Play();
+	}
+
+	private void OnExitGame()
+	{
+		HandleGameExit();
 	}
 
 #endregion
@@ -277,7 +283,7 @@ public partial class Game : Node2D
 
 #region Input
 
-  private void HandleEscape()
+  private void HandleGameExit()
 	{
 		UIInputManager.Instance.SetInputContext(
         UIInputManager.InputContext.Menu
@@ -512,6 +518,73 @@ public partial class Game : Node2D
 			* GameManager.Instance.CurrentStage;
 
 		_normalSpawnerContainer.CallDeferred("add_child", spawner);
+	}
+
+
+
+	private void ManageVictoryScreenInputActivation()
+	{
+		if (GameManager.Instance.CurrentGameState == (int)GameManager.GameState.VICTORY)
+		{
+			RemoveJoyStickControlsFromNavigation();
+		}
+		else
+		{
+			ReturnJoyStickControlsToNavigation();
+		}
+	}
+
+	private void RemoveJoyStickControlsFromNavigation()
+	{
+		// ui_left
+		RemoveSpecificJoypadAxis(Constants.UiInput.UiLeft, JoyAxis.LeftX, Constants.TargetAxisDirection.Left);
+		RemoveSpecificJoypadAxis(Constants.UiInput.UiLeft, JoyAxis.RightX, Constants.TargetAxisDirection.Left);
+
+		// ui_right
+		RemoveSpecificJoypadAxis(Constants.UiInput.UiRight, JoyAxis.LeftX, Constants.TargetAxisDirection.Right);
+		RemoveSpecificJoypadAxis(Constants.UiInput.UiRight, JoyAxis.RightX, Constants.TargetAxisDirection.Right);
+	}
+
+	private void ReturnJoyStickControlsToNavigation()
+	{
+		// ui_left
+		AddSpecificJoypadAxis(Constants.UiInput.UiLeft, JoyAxis.LeftX, Constants.TargetAxisDirection.Left);
+		AddSpecificJoypadAxis(Constants.UiInput.UiLeft, JoyAxis.RightX, Constants.TargetAxisDirection.Left);
+
+		// ui_right
+		AddSpecificJoypadAxis(Constants.UiInput.UiRight, JoyAxis.LeftX, Constants.TargetAxisDirection.Right);
+		AddSpecificJoypadAxis(Constants.UiInput.UiRight, JoyAxis.RightX, Constants.TargetAxisDirection.Right);
+	}
+
+	// TODO: Move to helper class
+	public void RemoveSpecificJoypadAxis(StringName actionName, JoyAxis targetAxis, float targetAxisValue)
+	{
+		if (!InputMap.HasAction(actionName))
+			return;
+
+		foreach (InputEvent inputEvent in InputMap.ActionGetEvents(actionName))
+		{
+			if (inputEvent is InputEventJoypadMotion joypadMotion &&
+				joypadMotion.Axis == targetAxis &&
+				Mathf.Sign(joypadMotion.AxisValue) == Mathf.Sign(targetAxisValue))
+			{
+				InputMap.ActionEraseEvent(actionName, inputEvent);
+			}
+		}
+	}
+
+	public void AddSpecificJoypadAxis(StringName actionName, JoyAxis targetAxis, float targetAxisValue)
+	{
+		if (!InputMap.HasAction(actionName))
+			return;
+
+		InputEventJoypadMotion joypadMotion = new()
+		{
+			Axis = targetAxis,
+			AxisValue = Mathf.Sign(targetAxisValue)
+		};
+
+		InputMap.ActionAddEvent(actionName, joypadMotion);
 	}
 
 #endregion

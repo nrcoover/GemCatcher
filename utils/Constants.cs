@@ -1,5 +1,19 @@
 public static partial class Constants
 {
+  public static class UiInput
+  {
+    public static readonly string UiLeft = "ui_left";
+    public static readonly string UiRight = "ui_right";
+    public static readonly string UiUp = "ui_up";
+    public static readonly string UiDown = "ui_down";
+  }
+
+  public static class TargetAxisDirection
+  {
+    public static readonly float Left = -1.0f;
+    public static readonly float Right = 1.0f;
+  }
+
   public static class Animations
   {
     public static class BoostFuel
@@ -64,6 +78,11 @@ public static partial class Constants
     public static readonly string LavenderPastelle = "DDAAFF";
     public static readonly string CoralPastelle = "FF99BB";
 
+    // Metallic Pastelle Colors
+    public static readonly string BronzePastelle = "CC9966";
+    public static readonly string SilverPastelle = "CCCCCC";
+    public static readonly string GoldPastelle = "FFD700";
+
     // Bright Colors
     public static readonly string RedBright = "FF0000";
     public static readonly string OrangeBright = "FF8000";
@@ -117,11 +136,11 @@ public static partial class Constants
   public static class DifficultyDescription
   {
     public static readonly string Default = "Please hover over a button\nto learn about it's mode.";
-    public static readonly string ChildsPlay = "Survive 8 stages of falling gems from a single gem spawner. Gems will fall more frequently over time.";
-    public static readonly string Normal = "Survive 10 stages of falling gems from ever-increasing gem spawners. Gems will fall more frequently over time.";
-    public static readonly string Stellar = "Survive 12 stages of falling gems from ever-increasing gem spawners. Gems will fall more frequently over time.";
-    public static readonly string ChildsPlayInfinite = "Survive infinite stages of falling gems from a single gem spawner. Gems will fall more frequently over time.";
-    public static readonly string NormalInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners. Gems will fall more frequently over time.";
-    public static readonly string StellarInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners. Gems will fall more frequently over time.";
+    public static readonly string ChildsPlay = "Survive 8 stages of falling gems from a single gem spawner. Gem speed and frequency increase over time.";
+    public static readonly string Normal = "Survive 10 stages of falling gems from ever-increasing gem spawners. Gem speed and frequency increase over time.";
+    public static readonly string Stellar = "Survive 12 stages of falling gems from ever-increasing gem spawners. Gem speed and frequency increase more quickly over time.";
+    public static readonly string ChildsPlayInfinite = "Survive infinite stages of falling gems from a single gem spawner. Gem speed and frequency increase over time.";
+    public static readonly string NormalInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners. Gem speed and frequency increase over time.";
+    public static readonly string StellarInfinite = "Survive infinite stages of falling gems from ever-increasing gem spawners. Gem speed and frequency increase more quickly over time.";
   }
 }

@@ -87,8 +87,6 @@ public partial class MainMenuUi : Control
 
 		_isFirstAnimationRun = true;
 
-		
-
 		HandleHighScoreDisplays();
 		InitializeTitleColors();
 		HandleLabelTweeningAsync();
@@ -311,8 +309,6 @@ public partial class MainMenuUi : Control
 	
   private void OnResetChildsPlayHighScoreClicked()
   {
-		// TODO: Reconfigure how Infinite mode sets various properties as available
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetChildsPlayHighScore();
   }
 
@@ -323,7 +319,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetNormalHighScoreClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetNormalHighScore();
   }
 
@@ -334,7 +329,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetStellarHighScoreClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetStellarHighScore();
   }
 
@@ -345,7 +339,6 @@ public partial class MainMenuUi : Control
 
 	private void OnResetAllHighScoresClicked()
   {
-		// GameManager.Instance.SetGameModeNormal();
 		SaveDataManager.Instance.ResetSaveData();
   }
 
@@ -902,14 +895,18 @@ public partial class MainMenuUi : Control
 			+ "\n"
 			+ "\nShift Key"
 			+ "\n"
-			+ "\nEscape Key";
+			+ "\nP Key"
+			+ "\n"
+			+ "\nMouse";
 
 		var gamepadMoves =
 			"Left Stick (LS), Right Stick (RS)"
 			+ "\n"
-			+ "\nLB, RB"
+			+ "\nLeft Trigger (LT), Right Trigger (RT)"
 			+ "\n"
-			+ "\nMenu Button";
+			+ "\nMenu (Start) Button"
+			+ "\n"
+			+ "\nD-Pad or LS and RS";
 
 		if (inputMode == UIInputManager.InputMode.MouseKeyboard)
 		{

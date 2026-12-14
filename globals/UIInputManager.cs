@@ -33,6 +33,11 @@ public partial class UIInputManager : Node
 		Instance = this;
 	}
 
+  public override void _Ready()
+  {
+    ProcessMode = ProcessModeEnum.Always;
+  }
+
 	public override void _ExitTree()
 	{
 		if (Instance == this)

@@ -2,9 +2,6 @@ using System.Threading.Tasks;
 using GemCatcher.utils;
 using Godot;
 
-// TODO: Slightly decrease maximum paddle speed;
-// TODO: Reassess gem speed;
-
 public partial class GameManager : Node
 {
 	public static GameManager Instance {get; private set;}
@@ -293,6 +290,7 @@ public partial class GameManager : Node
 		ResetScore();
 		DifficultyLevel = DEFAULT_DIFFICULTY_LEVEL;
 		SetGameStatePlaying();
+		SetDifficultyValues();
 	}
 
 	private void SetDifficultyValues()

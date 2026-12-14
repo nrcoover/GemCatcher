@@ -1,9 +1,10 @@
-[gd_scene load_steps=12 format=3 uid="uid://cubv40p7fxyh5"]
+[gd_scene load_steps=13 format=3 uid="uid://cubv40p7fxyh5"]
 
 [ext_resource type="Script" uid="uid://roupoeg0m343" path="res://scripts/MainMenuUi.cs" id="1_it30p"]
 [ext_resource type="PackedScene" uid="uid://dqthwsums7jjw" path="res://scenes/GemButton.tscn" id="3_pqhkh"]
 [ext_resource type="Texture2D" uid="uid://c2a4m3pjt6egg" path="res://assets/images/sprites/base_diamond.png" id="4_56fvm"]
 [ext_resource type="PackedScene" uid="uid://dvxadunjhuoll" path="res://scenes/MenuModal.tscn" id="4_h6icy"]
+[ext_resource type="PackedScene" uid="uid://ch8enbghxfgwq" path="res://scenes/GemVictoryMedals.tscn" id="5_7tpxa"]
 [ext_resource type="LabelSettings" uid="uid://5mcorwbq3ffs" path="res://resources/fonts/play_white_24_font_normal.tres" id="5_7v7mi"]
 [ext_resource type="FontFile" uid="uid://bwj4w1pwpwh0k" path="res://assets/fonts/Play-Regular.ttf" id="5_gh1cy"]
 [ext_resource type="PackedScene" uid="uid://2sfkess71hko" path="res://scenes/MenuTitle.tscn" id="6_56fvm"]
@@ -85,6 +86,9 @@ _highScoreContainer = NodePath("MainMenuControls/MarginHighScore/VBoxScore/HBoxS
 _normalPlayModeButtonsContainer = NodePath("Modals/PlayModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxNormalPlayButtons")
 _infinitePlayModeButtonsContainer = NodePath("Modals/InfiniteModeModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxSocialButtonsWrapper/HBoxInfinitePlayButtons")
 _thankYouAudio = NodePath("ThankYou")
+
+[node name="GemVictoryMedals" parent="." instance=ExtResource("5_7tpxa")]
+layout_mode = 1
 
 [node name="CenterMarker" type="Label" parent="."]
 visible = false
@@ -296,7 +300,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 36
+theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 56
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
@@ -580,6 +584,7 @@ layout_mode = 1
 text = "MOVES (Includes Controller Support)"
 
 [node name="HBoxInstructions" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer" index="1"]
+size_flags_horizontal = 4
 theme_override_constants/separation = 24
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="0"]
@@ -592,7 +597,9 @@ text = "Move Paddle
 
 Boost
 
-Exit To Main Menu"
+Pause Game
+
+Navigate Menu"
 label_settings = ExtResource("5_7v7mi")
 horizontal_alignment = 2
 
@@ -606,7 +613,8 @@ text = "|
 |
 
 |
-"
+
+|"
 label_settings = ExtResource("5_7v7mi")
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="2"]
@@ -619,7 +627,9 @@ text = "W-A-S-D Keys / Left Stick (LS), Right Stick (RS)
 
 Shift Key / LB, RB
 
-Escape Key / Menu Button"
+Escape Key / Menu Button
+
+Mouse / D-Pad or LS and RS"
 label_settings = ExtResource("5_7v7mi")
 
 [node name="Instructions" parent="Modals/MovesModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxInstructions" index="3"]
@@ -715,12 +725,12 @@ theme_override_constants/separation = 16
 [node name="ChildsPlayResetButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons" instance=ExtResource("3_pqhkh")]
 self_modulate = Color(0.53333336, 1, 0.8, 1)
 layout_mode = 2
-focus_neighbor_left = NodePath(".")
+focus_neighbor_left = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 focus_neighbor_top = NodePath(".")
 focus_neighbor_right = NodePath("../ChildsPlayRestoreButton")
 focus_neighbor_bottom = NodePath("../../../NormalHighScores/HBoxButtons/NormalResetButton")
 focus_next = NodePath("../ChildsPlayRestoreButton")
-focus_previous = NodePath(".")
+focus_previous = NodePath("../../../HBoxButtonWrapper/HBoxButton/CloseButton")
 texture_disabled = ExtResource("4_56fvm")
 
 [node name="ButtonLabel" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton" index="0"]
@@ -932,6 +942,7 @@ All"
 [node name="CloseButton" parent="Modals/HighScoresModal/MarginOuter/Panel/MarginInner/VBoxContainer/HBoxButtonWrapper/HBoxButton" index="2"]
 focus_neighbor_left = NodePath("../RestoreAllButton")
 focus_neighbor_top = NodePath("../../../StellarHighScores/HBoxButtons/StellarResetButton")
+focus_neighbor_right = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
 focus_next = NodePath("../../../ChildsPlayHighScores/HBoxButtons/ChildsPlayResetButton")
 focus_previous = NodePath("../RestoreAllButton")
 texture_disabled = ExtResource("4_56fvm")
